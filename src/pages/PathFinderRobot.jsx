@@ -1,16 +1,11 @@
 import { Link } from "react-router-dom"
 import { ArrowLeft } from "lucide-react"
+import Header from "../components/Header"
 
 function PathFinderRobot() {
   return (
-    <div className="min-h-screen bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)]">
-      {/* Nav - Same as home page */}
-      <header className="flex justify-center gap-3 md:gap-5 text-xs md:text-sm pt-4 md:pt-6">
-        <NavLink label="About" href="/#about" />
-        <NavLink label="Resume" href="/resume" />
-        <NavLink label="Portfolio" href="/#projects" />
-        <NavLink label="Photos" href="/photos" />
-      </header>
+    <div className="min-h-screen bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)] pt-12 sm:pt-20">
+      <Header />
 
       <div className="container mx-auto px-4 py-8 md:py-12">
         <div className="max-w-4xl mx-auto space-y-5 md:space-y-7">
@@ -75,18 +70,6 @@ function PathFinderRobot() {
             </div>
           </section>
 
-          {/* MATLAB Code */}
-          <section className="space-y-4 md:space-y-6">
-            <h2 className="text-xl md:text-2xl font-bold text-black">MATLAB Implementation</h2>
-
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
-              <p>
-                Below is the MATLAB code we developed for the pathfinder robot simulation. The implementation includes
-                obstacle detection, path planning using A* algorithm, and motion control for the robot model.
-              </p>
-            </div>
-          </section>
-
           {/* Bottom Navigation */}
           <div className="pt-6 md:pt-8">
             <Link
@@ -100,25 +83,11 @@ function PathFinderRobot() {
 
           {/* Copyright Footer */}
           <div className="text-center text-sm text-gray-500 mt-8 md:mt-12">
-            © 2025 Eshwar Pamula. All rights reserved.
+            © 2026 Eshwar Pamula
           </div>
         </div>
       </div>
     </div>
-  )
-}
-
-function NavLink({ label, href }) {
-  const isExternal = href.startsWith("http");
-  return (
-    <a
-      href={href}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noopener noreferrer" : undefined}
-      className="px-2 md:px-3 py-1.5 md:py-2 rounded-md text-xs md:text-sm text-gray-600 hover:text-black hover:bg-gray-200 transition-colors"
-    >
-      {label}
-    </a>
   )
 }
 
