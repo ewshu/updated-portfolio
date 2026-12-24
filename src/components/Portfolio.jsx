@@ -2,22 +2,17 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react"
 
 // category: HW = hardware, SW = software.
 // **Double asterisks** in highlight text mark the bold phrases.
-// panelImages: photos fill their cell; CAD renders and diagrams use `contain` so nothing is cropped.
+// panelImages: optional; without it the panel is text only. Photos fill their cell; CAD renders and diagrams use `contain` so nothing is cropped.
 const portfolio = [
   {
     id: "lila-sciences",
     category: "HW",
     title: "Lila Sciences",
     subtitle: "Autonomous Labs",
-    image: "/logos/lila-fixture.png",
-    imageClass: "portfolio-img-multiply",
-    panelImages: [
-      { src: "/logos/lila-fixture.png", alt: "CAD render of a multi-sample fixture, angled view", contain: true },
-      { src: "/logos/lila-fixture-top.jpg", alt: "CAD render of the same fixture from above", contain: true },
-    ],
+    image: "/logos/lilalab.png",
     meta: "Mechanical Engineer I, 2026 – present",
     summary: "Helping build autonomous labs for life and physical sciences, backed by General Catalyst and NVIDIA.",
-    note: "Some work isn’t shown because of NDA restrictions.",
+    note: "I can’t share images because of NDA restrictions.",
     highlights: [
       { label: "Sputtering target swap", text: "Patent pending. An inert gas isolation system **eliminated a 2-day vacuum recovery** after every experiment." },
       { label: "Adaptive gripper", text: "Designed and tested for a 6-DOF Franka FR3 Duo arm running lab workflows." },
@@ -287,9 +282,9 @@ function Panel({ item, onClose }) {
       id={`panel-${item.id}`}
       role="region"
       aria-labelledby={`panel-title-${item.id}`}
-      className="col-span-full grid grid-cols-[280px_minmax(0,1fr)] max-[760px]:grid-cols-1 gap-8 items-stretch p-6 bg-[#FBFAF6] border border-[#E2DED2] rounded-[12px]"
+      className={`col-span-full grid ${item.panelImages ? "grid-cols-[280px_minmax(0,1fr)] max-[760px]:grid-cols-1" : "grid-cols-1"} gap-8 items-stretch p-6 bg-[#FBFAF6] border border-[#E2DED2] rounded-[12px]`}
     >
-      <PanelImages images={item.panelImages} />
+      {item.panelImages && <PanelImages images={item.panelImages} />}
       <div className="min-w-0">
         <h3 id={`panel-title-${item.id}`} className="text-[26px] leading-tight font-normal text-[#1F1F1F]" style={{ fontFamily: "'Instrument Serif', 'Times New Roman', serif" }}>{item.title}</h3>
         <p className="text-[14px] text-[#5F646D]">{item.meta}</p>
@@ -390,7 +385,9 @@ function Portfolio() {
                 onClick={() => toggle(item.id)}
                 className="portfolio-tile flex flex-col items-center min-w-0 text-center scroll-mt-16 sm:scroll-mt-24"
               >
-                <img src={item.image} alt="" className={`portfolio-img w-full h-[180px] object-contain ${item.imageClass || ""}`} />
+                <span className="flex items-center w-full h-[180px]">
+                  <img src={item.image} alt="" className={`portfolio-img w-full max-h-full object-contain ${item.imageClass || ""}`} />
+                </span>
                 <span className={`mt-2 text-[16px] font-medium text-black ${isOpen ? "underline decoration-dotted underline-offset-4" : ""}`}>{item.title}</span>
                 <span className="text-[14px] text-[#5F646D]">{item.subtitle}</span>
               </button>

@@ -26,7 +26,7 @@ function About() {
             <div className="space-y-4 text-[16.5px] leading-[1.7] max-w-[36em]">
               <p>Hello! I’m Eshwar Pamula, a Mechanical Engineer at Lila Sciences, where I help build autonomous labs for scientific discovery. I graduated from The Ohio State University with an Honors B.S. in Mechanical Engineering and a minor in Economics.</p>
               <p>I like hardware that has to work in the real world, and I’m happiest owning a part from CAD to the machine shop to the test bench.</p>
-              <p>In my free time, I love hiking, ranking restaurants on Beli, learning piano, and racking up Dunkin points.</p>
+              <p>Outside of work, I love hiking, ranking restaurants on Beli, learning piano, and racking up Dunkin points.</p>
               <p>Feel free to reach out at <a href="mailto:eshwar.pamula@gmail.com" className="underline hover:text-black">eshwar.pamula@gmail.com</a>!</p>
             </div>
           </div>

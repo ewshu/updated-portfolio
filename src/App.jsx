@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react"
-import { useState } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Portfolio from './components/Portfolio'
@@ -31,9 +30,6 @@ const otherExperience = [
 ];
 
 function App() {
-  const [expandedEngineering, setExpandedEngineering] = useState(null);
-  const [expandedOther, setExpandedOther] = useState(null);
-
   return (
     <div className="bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)] min-h-screen">
       <Header />
@@ -53,8 +49,6 @@ function App() {
           title="Engineering Work Experience"
           resumeLink="/resume"
           items={engineeringExperience}
-          expanded={expandedEngineering}
-          setExpanded={setExpandedEngineering}
           isWork={true}
         />
         <div className="my-6 sm:my-8"></div>
@@ -62,8 +56,6 @@ function App() {
           id="other-work"
           title="Other Work Experience"
           items={otherExperience}
-          expanded={expandedOther}
-          setExpanded={setExpandedOther}
           isWork={true}
         />
         <div className="my-6 sm:my-8"></div>
@@ -125,8 +117,8 @@ function Research({ title, link, description }) {
   )
 }
 
-// SectionList: clickable, hover, expandable for Work/Software Builds, dotted line under title
-function SectionList({ id, title, items, resumeLink, expanded, setExpanded, isWork, className }) {
+// SectionList: rows under a heading with a dotted line; work rows also show their description
+function SectionList({ id, title, items, resumeLink, isWork, className }) {
   return (
     <section id={id} className={`w-full py-2 ${className || ''}`}>
       <div className="flex items-center justify-between mb-0">
@@ -139,54 +131,43 @@ function SectionList({ id, title, items, resumeLink, expanded, setExpanded, isWo
       </div>
       <div className="border-t border-dotted border-gray-400 mb-0"></div>
       <ul className="divide-y divide-dashed divide-gray-300">
-        {items.map((item, i) => {
-          const isExpanded = expanded === i;
-          const description = item.desc || item.description || "No description provided.";
-          const isClickable = isWork;
-          return (
-            <li
-              key={item.title}
-              className={`flex flex-col transition-all duration-200 ${isClickable ? 'cursor-pointer' : ''}`}
-              onClick={isClickable ? () => setExpanded(isExpanded ? null : i) : undefined}
-            >
+        {items.map((item) => (
+            <li key={item.title} className="flex flex-col">
               <div
-                className={`flex items-center justify-between px-0 py-0.5 sm:py-1 text-[9.5px] sm:text-sm w-full transition-all duration-200 ${isClickable && !isExpanded ? 'hover:bg-gray-200' : ''}`}
+                className="flex items-center justify-between px-0 py-1 text-[12px] sm:text-sm w-full"
                 style={{ minHeight: '28px' }}
               >
                 <div className="flex items-center min-w-0 gap-1 sm:gap-2">
                   {item.logo && (
-                    <a href={item.link} target="_blank" rel="noopener noreferrer" className={`w-4 h-4 sm:w-7 sm:h-7 rounded-md flex items-center justify-center border border-gray-200 transition-all hover:brightness-90 ${item.logoCover ? 'p-0 overflow-hidden' : 'p-0.5 sm:p-1'}`} style={{ backgroundColor: item.bg || '#fff' }} onClick={e => e.stopPropagation()}>
+                    <a href={item.link} target="_blank" rel="noopener noreferrer" className={`w-4 h-4 sm:w-7 sm:h-7 rounded-md flex items-center justify-center border border-gray-200 transition-all hover:brightness-90 ${item.logoCover ? 'p-0 overflow-hidden' : 'p-0.5 sm:p-1'}`} style={{ backgroundColor: item.bg || '#fff' }}>
                       <img src={item.logo} alt={item.title} className={item.logoCover ? 'w-full h-full object-cover' : 'w-3 h-3 sm:w-5 sm:h-5 object-contain'} />
                     </a>
                   )}
                   <div className="flex flex-col min-w-0">
-                    <div className="flex items-center gap-1 sm:gap-2 min-w-0">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 min-w-0">
                       {isWork ? (
-                        <span className="section-list-item-title truncate text-[9.5px] sm:text-base">{item.title}</span>
+                        <span className="section-list-item-title sm:truncate text-[13px] sm:text-base">{item.title}</span>
                       ) : (
-                        <a href={item.link} target="_blank" rel="noopener noreferrer" className="section-list-item-title truncate hover:underline inline-flex items-center text-[9.5px] sm:text-base" onClick={e => e.stopPropagation()}>
+                        <a href={item.link} target="_blank" rel="noopener noreferrer" className="section-list-item-title sm:truncate hover:underline inline-flex items-center text-[13px] sm:text-base">
                           {item.title}
                           {item.link && <ArrowUpRight className="ml-0.5 sm:ml-1 w-2 h-2 sm:w-3 sm:h-3 inline" />}
                         </a>
                       )}
                       {item.subtitle && (
-                        <span className="section-list-item-subtitle truncate ml-0.5 sm:ml-1 text-[9.5px] sm:text-sm">{item.subtitle}</span>
+                        <span className="section-list-item-subtitle sm:truncate sm:ml-1 text-[12px] sm:text-sm">{item.subtitle}</span>
                       )}
                     </div>
                   </div>
                 </div>
                 {item.year && (
-                  <span className="section-list-item-year ml-1 sm:ml-2 whitespace-nowrap text-[9.5px] sm:text-sm">{item.year}</span>
+                  <span className="section-list-item-year ml-1 sm:ml-2 whitespace-nowrap text-[12px] sm:text-sm">{item.year}</span>
                 )}
               </div>
-              {isClickable && isExpanded && (
-                <div className="w-full px-2 sm:px-3 py-1 sm:py-2 text-[9.5px] sm:text-sm text-gray-700" style={{ background: 'hsl(45,30%,94%)' }}>
-                  {description}
-                </div>
+              {isWork && item.desc && (
+                <p className="pl-5 sm:pl-9 pb-2 text-[13px] sm:text-sm text-gray-700">{item.desc}</p>
               )}
             </li>
-          )
-        })}
+        ))}
       </ul>
     </section>
   )
