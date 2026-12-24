@@ -8,7 +8,7 @@ const portfolio = [
     id: "lila-sciences",
     category: "HW",
     title: "Lila Sciences",
-    subtitle: "Mechanical engineer, autonomous labs",
+    subtitle: "Autonomous Labs",
     image: "/logos/lila-fixture.png",
     imageClass: "portfolio-img-multiply",
     panelImages: [
@@ -29,7 +29,7 @@ const portfolio = [
     id: "flux-marine",
     category: "HW",
     title: "Flux Marine",
-    subtitle: "Powertrain intern, electric boat motors",
+    subtitle: "Electric Boat Motors",
     image: "/logos/fluxoutboard.png",
     panelImages: [
       { src: "/logos/jigisometric.png", alt: "CAD render of the stator shrink-fit jig", contain: true },
@@ -49,7 +49,7 @@ const portfolio = [
     id: "formula-buckeyes",
     category: "HW",
     title: "Formula Buckeyes",
-    subtitle: "FSAE suspension design",
+    subtitle: "FSAE Suspension Design",
     image: "/logos/formula-buckeyes.png",
     panelImages: [
       { src: "/logos/fsae-arb.jpg", alt: "Machined anti-roll bar on a workbench" },
@@ -68,7 +68,7 @@ const portfolio = [
     id: "allegion",
     category: "HW",
     title: "Allegion",
-    subtitle: "R&D intern, electro-mechanical locks",
+    subtitle: "Electro-Mechanical Locks R&D",
     image: "/logos/interconnect-design.png",
     panelImages: [
       { src: "/logos/allegionlock.jpg", alt: "Lock prototype on a door stand, thumbturn in the locked position" },
@@ -87,8 +87,8 @@ const portfolio = [
   {
     id: "brushless-motor",
     category: "HW",
-    title: "Brushless mini motor",
-    subtitle: "First build from scratch",
+    title: "Brushless Mini Motor",
+    subtitle: "First Build from Scratch",
     image: "/logos/miscproject1.png",
     panelImages: [
       { src: "/logos/motor-stator.jpg", alt: "Hand-wound copper stator held between two fingers" },
@@ -107,8 +107,8 @@ const portfolio = [
   {
     id: "mini-keyboard",
     category: "HW",
-    title: "5-key mini keyboard",
-    subtitle: "Custom PCB, QMK firmware",
+    title: "5-Key Mini Keyboard",
+    subtitle: "Custom PCB, QMK Firmware",
     image: "/logos/mini-keyboard.png",
     panelImages: [
       { src: "/logos/keyboard-photo.jpg", alt: "Finished mini keyboard with blue keycaps next to a laptop" },
@@ -126,8 +126,8 @@ const portfolio = [
   {
     id: "arduino",
     category: "HW",
-    title: "Arduino projects",
-    subtitle: "RFID door lock and Alexa blinds",
+    title: "Arduino Projects",
+    subtitle: "RFID Door Lock and Alexa Blinds",
     image: "/logos/rfiddoorlock.png",
     panelImages: [
       { src: "/logos/rfiddoorlock.png", alt: "CAD render of the door lock gears and servo", contain: true },
@@ -146,8 +146,8 @@ const portfolio = [
   {
     id: "four-bar",
     category: "SW",
-    title: "Four-bar mechanism",
-    subtitle: "Software, motion study",
+    title: "Four-Bar Mechanism",
+    subtitle: "Software, Motion Study",
     image: "/logos/4bar1.png",
     panelImages: [
       { src: "/logos/4bar1.png", alt: "CAD render of the four-bar linkage", contain: true },
@@ -163,8 +163,8 @@ const portfolio = [
   {
     id: "sensors",
     category: "SW",
-    title: "Sensor calibrations",
-    subtitle: "Software, data analysis",
+    title: "Sensor Calibrations",
+    subtitle: "Software, Data Analysis",
     image: "/logos/sensor.png",
     panelImages: [
       { src: "/logos/sensor.png", alt: "CAD render of a sensor circuit board", contain: true },
@@ -181,8 +181,8 @@ const portfolio = [
   {
     id: "pathfinder-robot",
     category: "SW",
-    title: "Pathfinder robot",
-    subtitle: "Software, A* path planning",
+    title: "Pathfinder Robot",
+    subtitle: "Software, A* Path Planning",
     image: "/logos/pathfinder-robot.png",
     panelImages: [
       { src: "/logos/pathfinder-robot.png", alt: "Six-wheeled delivery robot", contain: true },
@@ -198,8 +198,8 @@ const portfolio = [
   {
     id: "robot-arm",
     category: "HW",
-    title: "Robot arm",
-    subtitle: "6-DOF arm, in progress",
+    title: "Robot Arm",
+    subtitle: "6-DOF Arm, In Progress",
     image: "/logos/robotarm.png",
     panelImages: [
       { src: "/logos/robotarm.png", alt: "CAD render of a six-axis robot arm with a gripper", contain: true },
@@ -207,16 +207,15 @@ const portfolio = [
     meta: "Personal build, 2025, in progress",
     summary: "A six-axis robotic arm, currently in design.",
     highlights: [
-      // TODO: replace with the real payload, reach and actuators
-      { label: "Next", text: "[Payload, reach and actuators once they’re set.]" },
+      { label: "Next", text: "Payload, reach and actuators, still WIP." },
     ],
     link: "/robotarm",
   },
   {
     id: "rocket-landing",
     category: "SW",
-    title: "Rocket landing optimization",
-    subtitle: "Software, trajectory simulation",
+    title: "Rocket Landing Optimization",
+    subtitle: "Software, Trajectory Simulation",
     image: "/logos/rocket-optimization.png",
     panelImages: [
       { src: "/logos/rocket-optimization.png", alt: "Starship rocket standing upright", contain: true },
@@ -233,8 +232,8 @@ const portfolio = [
   {
     id: "topology-optimization",
     category: "SW",
-    title: "AI-driven topology optimization",
-    subtitle: "Research, machine learning",
+    title: "Topology Optimization",
+    subtitle: "Research, Machine Learning",
     image: "/logos/topology.png",
     imageClass: "portfolio-img-multiply portfolio-img-pixelated",
     panelImages: [
