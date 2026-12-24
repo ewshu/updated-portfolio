@@ -1,19 +1,17 @@
 import { Link } from "react-router-dom"
 import { useTheme } from "../components/theme-provider"
+import Header from "../components/Header"
 
 function FourBarStudy() {
   const { theme } = useTheme()
 
   return (
-    <div className="min-h-screen bg-background transition-colors duration-300">
-      <nav className="border-b py-3 md:py-4 px-4">
-        <div className="container mx-auto">
-          <Link to="/" className="text-sm md:text-base text-foreground hover:text-slate-400">← Back to Home</Link>
-        </div>
-      </nav>
+    <div className="min-h-screen bg-background transition-colors duration-300 pt-12 sm:pt-20">
+      <Header />
 
       <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="max-w-4xl mx-auto space-y-6 md:space-y-8">
+          <Link to="/" className="text-sm md:text-base text-foreground hover:text-slate-400">← Back to Home</Link>
           <h1 className="text-2xl md:text-4xl font-bold text-foreground text-center">Four Bar Mechanism Motion Study</h1>
 
           {/* Project Overview */}
@@ -145,7 +143,7 @@ function FourBarStudy() {
 
           {/* Copyright Footer */}
           <div className="text-center text-sm text-gray-500 mt-8 md:mt-12">
-            © 2025 Eshwar Pamula. All rights reserved.
+            © 2026 Eshwar Pamula
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { Github, Linkedin, Twitter, Instagram } from "lucide-react"
-import { NavLink } from "../App"
+import Header from "../components/Header"
 
 function SocialLink({ href, icon: Icon }) {
   return (
@@ -17,17 +17,7 @@ function SocialLink({ href, icon: Icon }) {
 function Photos() {
   return (
     <div className="bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)] min-h-screen">
-      {/* Fixed Top Nav Bar */}
-      <header className="fixed top-0 left-0 right-0 bg-[hsl(45,30%,94%)] z-50 border-b border-gray-100">
-        <nav className="w-full py-4 px-2 sm:py-5 sm:px-4 flex flex-col sm:flex-row items-start sm:items-center max-w-3xl mx-auto">
-          <a href="/" className="main-title text-xl sm:text-2xl md:text-3xl flex-shrink-0 hover:opacity-80 transition mb-2 sm:mb-0" style={{ fontFamily: "__Instrument_Serif_127ae0, __Instrument_Serif_Fallback_127ae0" }}>Eshwar Pamula</a>
-          <div className="flex w-full sm:flex-1 sm:justify-end items-center gap-4 sm:gap-8 ml-0 sm:ml-10">
-        <NavLink label="Resume" href="/resume" />
-        <NavLink label="Portfolio" href="/#projects" />
-        <NavLink label="Photos" href="/photos" />
-          </div>
-        </nav>
-      </header>
+      <Header />
 
       {/* Page Body */}
       <main className="container mx-auto max-w-3xl px-2 sm:px-4 pt-24 pb-4 md:pb-6">
@@ -56,7 +46,7 @@ function Photos() {
         {/* Footer with Social Icons right-aligned */}
         <footer className="max-w-3xl mx-auto px-2 sm:px-4 pt-2 md:pt-3 flex flex-col sm:flex-row items-center sm:justify-between mt-4 gap-2 sm:gap-0">
           <div className="text-xs sm:text-sm text-gray-500 text-center sm:text-left">
-            © 2025 Eshwar Pamula. All rights reserved.
+            © 2026 Eshwar Pamula
           </div>
           <div className="flex gap-3 sm:gap-4 ml-0 sm:ml-4">
           <SocialLink href="https://github.com/ewshu" icon={Github} />

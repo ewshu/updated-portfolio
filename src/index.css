@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter&family=Josefin+Sans:wght@700&family=Poppins:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&family=Josefin+Sans:wght@700&family=Poppins:wght@500;700&display=swap');
 
 @font-face {
   font-family: 'Akkurat';
@@ -39,13 +39,13 @@ h2, .section-title {
 }
 
 .section-list-item-subtitle {
-  color: #888;
+  color: #5F646D;
   font-size: 0.95rem;
   font-weight: 400;
 }
 
 .section-list-item-year {
-  color: #bbb;
+  color: #5F646D;
   font-size: 0.95rem;
   font-weight: 400;
 }
@@ -90,4 +90,95 @@ h2, .section-title {
         background-color: hsl(var(--background));
         color: hsl(var(--foreground));
     }
+}
+
+/* Section headings on home and About, in the same font as the header name */
+.section-heading {
+  margin: 0;
+  font-family: 'Instrument Serif', 'Times New Roman', serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #111;
+}
+
+/* Portfolio tiles: gray at rest, color and a slight zoom on hover, focus or while open.
+   Keep filters and transforms on the image itself, or the multiply blend stops working. */
+.portfolio-img {
+  filter: grayscale(100%);
+  transition: filter 500ms, transform 500ms;
+}
+
+.portfolio-img-multiply {
+  mix-blend-mode: multiply;
+}
+
+.portfolio-img-pixelated {
+  image-rendering: pixelated;
+}
+
+.portfolio-tile:focus-visible .portfolio-img,
+.portfolio-tile[aria-expanded="true"] .portfolio-img {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+@media (hover: hover) {
+  .portfolio-tile:hover .portfolio-img {
+    filter: grayscale(0%);
+    transform: scale(1.05);
+  }
+}
+
+@media (hover: none) {
+  .portfolio-img {
+    filter: grayscale(0%);
+  }
+}
+
+/* Films carousel */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-25% - 1rem));
+  }
+}
+
+.films-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
+.films-copy {
+  display: contents;
+}
+
+.animate-scroll {
+  animation: scroll 60s linear infinite;
+  width: fit-content;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-tile .portfolio-img {
+    transform: none !important;
+  }
+
+  .films-viewport {
+    overflow-x: auto;
+  }
+
+  .films-copy {
+    display: none;
+  }
+
+  .animate-scroll {
+    animation: none;
+  }
 }
