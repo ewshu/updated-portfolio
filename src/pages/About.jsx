@@ -3,8 +3,6 @@ import Header from "../components/Header"
 import Footer from "../components/Footer"
 import FilmsCarousel from "../components/FilmsCarousel"
 
-const garamond = { fontFamily: "'EB Garamond', 'Times New Roman', serif" }
-
 // cuisine is optional; when filled in it shows after the area
 const beliTop5 = [
   { name: "Bungalow", area: "East Village, Manhattan", cuisine: "", score: "10.0" },
@@ -19,11 +17,11 @@ function About() {
     <div className="bg-paper text-text min-h-screen">
       <Header />
 
-      <main className="container mx-auto max-w-3xl px-2 sm:px-4 pt-6 sm:pt-8 pb-4 md:pb-6">
+      <main className="container mx-auto max-w-3xl px-4 max-[760px]:px-7 pt-6 sm:pt-8 pb-4 md:pb-6">
         <section id="about" className="mb-8 sm:mb-10 flex max-[760px]:flex-col gap-10 max-[760px]:gap-6">
           <div className="min-w-0 flex-1">
             <h1 className="small-heading mb-4">About</h1>
-            <div className="space-y-[18px] text-[20px] leading-[1.75] max-[760px]:text-[18px] max-[760px]:leading-[1.7] text-ink max-w-[34em]" style={garamond}>
+            <div className="space-y-[18px] text-[20px] leading-[1.75] max-[760px]:text-[18px] max-[760px]:leading-[1.7] text-ink max-w-[34em]">
               <p>Hello! I’m Eshwar Pamula, a Mechanical Engineer at Lila Sciences, where I help build autonomous labs for scientific discovery. I graduated from The Ohio State University with an Honors B.S. in Mechanical Engineering and a minor in Economics.</p>
               <p>I like hardware that has to work in the real world, and I’m happiest owning a part from CAD to the machine shop to the test bench.</p>
               <p>Outside of work, I love hiking, ranking restaurants on Beli, learning piano, and racking up Dunkin points.</p>
@@ -44,9 +42,9 @@ function About() {
           <ol className="divide-y divide-dashed divide-dash">
             {beliTop5.map(({ name, area, cuisine, score }, i) => (
               <li key={name} className="flex items-center gap-4 py-2">
-                <span className="w-4 flex-shrink-0 text-[18px] text-sub" style={garamond}>{i + 1}</span>
+                <span className="w-4 flex-shrink-0 text-[18px] text-sub">{i + 1}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[19px] max-[760px]:text-[18px] leading-snug text-ink" style={garamond}>{name}</p>
+                  <p className="text-[19px] max-[760px]:text-[18px] leading-snug text-ink">{name}</p>
                   <p className="text-[13px] text-sub">{[area, cuisine].filter(Boolean).join(", ")}</p>
                 </div>
                 <span className="text-[14px] font-semibold text-beli">{score}</span>

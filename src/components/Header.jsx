@@ -34,7 +34,7 @@ function Clock() {
 // Shared by every page. `wide` matches the wider column of the project pages.
 function Header({ wide = false }) {
   return (
-    <header className={`container mx-auto text-text ${wide ? "px-4" : "max-w-3xl px-2 sm:px-4"}`}>
+    <header className={`container mx-auto px-4 max-[760px]:px-7 text-text ${wide ? "" : "max-w-3xl"}`}>
       <div className={wide ? "max-w-4xl mx-auto" : ""}>
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 pt-6 sm:pt-8 text-[15px] max-[760px]:text-[14px] text-sub">
           <a
