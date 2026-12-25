@@ -4,23 +4,23 @@ import Header from "../components/Header"
 
 function BrushlessMiniMotor() {
   return (
-    <div className="min-h-screen bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)] pt-12 sm:pt-20">
-      <Header />
+    <div className="min-h-screen bg-paper text-text">
+      <Header wide />
 
       <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="max-w-4xl mx-auto space-y-4 md:space-y-5">
           <header className="space-y-2 md:space-y-3">
-            <h1 className="text-2xl md:text-4xl font-bold text-black">Brushless Mini Motor</h1>
-            <p className="text-sm md:text-base text-gray-600">First build from scratch</p>
+            <h1 className="text-2xl md:text-4xl font-bold text-ink">Brushless Mini Motor</h1>
+            <p className="text-sm md:text-base text-sub">First build from scratch</p>
           </header>
 
           {/* Brushless DC-powered Motor Section */}
           <section className="space-y-4 md:space-y-6">
-            <h2 className="text-xl md:text-2xl font-bold text-black">Brushless DC-powered Motor</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-ink">Brushless DC-powered Motor</h2>
 
             {/* Bill of Materials */}
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
-              <h3 className="text-lg md:text-xl font-semibold text-black">Bill of Materials:</h3>
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
+              <h3 className="text-lg md:text-xl font-semibold text-ink">Bill of Materials:</h3>
               <ol className="list-decimal list-inside space-y-2 ml-4">
                 <li>5mm diameter metal rod.</li>
                 <li>M5 Die (for threading)</li>
@@ -34,7 +34,7 @@ function BrushlessMiniMotor() {
 
             {/* Design Section */}
             <div className="space-y-4 md:space-y-6">
-              <h3 className="text-lg md:text-xl font-semibold text-black">Design:</h3>
+              <h3 className="text-lg md:text-xl font-semibold text-ink">Design:</h3>
               
               {/* Space for two images */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
@@ -57,8 +57,8 @@ function BrushlessMiniMotor() {
 
             {/* Building the Rotor Section */}
             <div className="space-y-4 md:space-y-6">
-              <h3 className="text-lg md:text-xl font-semibold text-black">Building the Rotor:</h3>
-              <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+              <h3 className="text-lg md:text-xl font-semibold text-ink">Building the Rotor:</h3>
+              <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
                 <p>
                   Alternate between North and South Poles on each of the magnet within the rotor. I used JB Weld epoxy to keep the magnets firm in place.
                 </p>
@@ -88,8 +88,8 @@ function BrushlessMiniMotor() {
 
             {/* Building the Stator Section */}
             <div className="space-y-4 md:space-y-6">
-              <h3 className="text-lg md:text-xl font-semibold text-black">Building the Stator:</h3>
-              <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+              <h3 className="text-lg md:text-xl font-semibold text-ink">Building the Stator:</h3>
+              <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
                 <p>
                   All coils must be wound in the same direction at every third slot. I used a Y configuration for winding.
                 </p>
@@ -106,7 +106,7 @@ function BrushlessMiniMotor() {
                     <img
                       src="/logos/ministator2.png"
                       alt="Mini Stator 2"
-                      className="w-full h-auto object-cover"
+                      className="bg-well w-full h-auto object-cover"
                     />
                   </div>
                 </div>
@@ -117,14 +117,14 @@ function BrushlessMiniMotor() {
                     <img
                       src="/logos/wiring.png"
                       alt="Wiring"
-                      className="w-full h-full object-cover"
+                      className="bg-well w-full h-full object-cover"
                     />
                   </div>
                   <div className="rounded-lg overflow-hidden">
                     <img
                       src="/logos/ministator.png"
                       alt="Mini Stator"
-                      className="w-full h-full object-cover"
+                      className="bg-well w-full h-full object-cover"
                     />
                   </div>
                 </div>
@@ -134,9 +134,9 @@ function BrushlessMiniMotor() {
 
           {/* Final Result Section */}
           <section className="space-y-4 md:space-y-6">
-            <h2 className="text-xl md:text-2xl font-bold text-black">Final Result</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-ink">Final Result</h2>
             
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 The motor did run but needed a slight push at the start which I believe to be as a result of the 3D print and/or the magnets having too much of a separation within the rotor.
               </p>
@@ -147,13 +147,13 @@ function BrushlessMiniMotor() {
               <img
                 src="/logos/finalmotor.png"
                 alt="Final Motor"
-                className="w-full h-auto object-cover"
+                className="bg-well w-full h-auto object-cover"
               />
             </div>
 
             {/* Final Running Video */}
             <div className="space-y-3 md:space-y-4">
-              <h3 className="text-lg md:text-xl font-semibold text-black">Final Running Video</h3>
+              <h3 className="text-lg md:text-xl font-semibold text-ink">Final Running Video</h3>
               <div className="rounded-lg overflow-hidden">
                 <video
                   src="/logos/motorrunning.mov"
@@ -171,7 +171,7 @@ function BrushlessMiniMotor() {
           <div className="pt-6 md:pt-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm md:text-base text-gray-700 hover:text-black transition-colors underline underline-offset-4 font-medium"
+              className="inline-flex items-center gap-2 text-sm md:text-base text-text hover:text-ink transition-colors underline underline-offset-4 font-medium"
             >
               <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
               Back to Portfolio
@@ -179,7 +179,7 @@ function BrushlessMiniMotor() {
           </div>
 
           {/* Copyright Footer */}
-          <div className="text-center text-sm text-gray-500 mt-8 md:mt-12">
+          <div className="text-center text-sm text-sub mt-8 md:mt-12">
             © 2026 Eshwar Pamula
           </div>
         </div>

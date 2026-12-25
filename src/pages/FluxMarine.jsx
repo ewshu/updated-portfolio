@@ -4,19 +4,19 @@ import Header from "../components/Header"
 
 function FluxMarine() {
   return (
-    <div className="min-h-screen bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)] pt-12 sm:pt-20">
-      <Header />
+    <div className="min-h-screen bg-paper text-text">
+      <Header wide />
 
       <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="max-w-4xl mx-auto space-y-4 md:space-y-5">
           <header className="space-y-2 md:space-y-3">
-            <h1 className="text-2xl md:text-4xl font-bold text-black">Flux Marine</h1>
-            <p className="text-sm md:text-base text-gray-600">Powertrain Engineering | Summer 2025</p>
+            <h1 className="text-2xl md:text-4xl font-bold text-ink">Flux Marine</h1>
+            <p className="text-sm md:text-base text-sub">Powertrain Engineering | Summer 2025</p>
           </header>
 
           {/* Overview Section */}
           <section className="space-y-4 md:space-y-5">
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 <em>Note: Due to NDA restrictions, I cannot disclose all technical details or proprietary information from my work at Flux.</em>
               </p>
@@ -27,9 +27,9 @@ function FluxMarine() {
 
           {/* Shrink-Fit Assembly Jig Section */}
           <section className="space-y-4 md:space-y-6">
-            <h2 className="text-xl md:text-2xl font-bold text-black">Shrink-Fit Assembly Jig</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-ink">Shrink-Fit Assembly Jig</h2>
 
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 I designed and built a custom arbor press system for stator core shrink-fitting operations.
               </p>
@@ -41,21 +41,21 @@ function FluxMarine() {
                 <img
                   src="/logos/jigisometric.png"
                   alt="Jig Isometric View"
-                  className="w-full h-full object-cover"
+                  className="bg-well w-full h-full object-cover"
                 />
               </div>
               <div className="rounded-lg overflow-hidden">
                 <img
                   src="/logos/jigback.png"
                   alt="Jig Back View"
-                  className="w-full h-full object-cover"
+                  className="bg-well w-full h-full object-cover"
                 />
               </div>
               <div className="rounded-lg overflow-hidden">
                 <img
                   src="/logos/guiderail.png"
                   alt="Jig Guide Rail Detail"
-                  className="w-full h-full object-cover"
+                  className="bg-well w-full h-full object-cover"
                 />
               </div>
             </div>
@@ -63,9 +63,9 @@ function FluxMarine() {
 
           {/* Completed Assembly Section */}
           <section className="space-y-4 md:space-y-6">
-            <h2 className="text-xl md:text-2xl font-bold text-black">Completed Assembly</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-ink">Completed Assembly</h2>
 
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 The final assembly demonstrates the successful implementation of the shrink-fit process. The completed jig shows the precision alignment and secure fitting achieved through the custom tooling system.
               </p>
@@ -93,9 +93,9 @@ function FluxMarine() {
           {/* Custom Segmented Stator Core Assembly Clamp Section */}
           {/* 
           <section className="space-y-4 md:space-y-6">
-            <h2 className="text-xl md:text-2xl font-bold text-black">Segmented Stator Core Clamping System</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-ink">Segmented Stator Core Clamping System</h2>
 
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 I created a specialized clamping system to hold segmented stator core pieces securely during assembly.
               </p>
@@ -114,25 +114,25 @@ function FluxMarine() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-              <div className="rounded-lg overflow-hidden bg-gray-100 border-2 border-gray-300 flex items-center justify-center h-48 md:h-64">
+              <div className="rounded-lg overflow-hidden bg-panel border-2 border-dash flex items-center justify-center h-48 md:h-64">
                 <div className="text-center p-4">
-                  <div className="text-gray-600 text-sm md:text-base font-medium">🔒 Image Locked</div>
-                  <div className="text-gray-500 text-xs md:text-sm mt-1">NDA Restrictions</div>
-                  <div className="text-gray-400 text-xs mt-2">Clamp Assembly</div>
+                  <div className="text-sub text-sm md:text-base font-medium">🔒 Image Locked</div>
+                  <div className="text-sub text-xs md:text-sm mt-1">NDA Restrictions</div>
+                  <div className="text-sub text-xs mt-2">Clamp Assembly</div>
                 </div>
               </div>
-              <div className="rounded-lg overflow-hidden bg-gray-100 border-2 border-gray-300 flex items-center justify-center h-48 md:h-64">
+              <div className="rounded-lg overflow-hidden bg-panel border-2 border-dash flex items-center justify-center h-48 md:h-64">
                 <div className="text-center p-4">
-                  <div className="text-gray-600 text-sm md:text-base font-medium">🔒 Image Locked</div>
-                  <div className="text-gray-500 text-xs md:text-sm mt-1">NDA Restrictions</div>
-                  <div className="text-gray-400 text-xs mt-2">Clamp Front View</div>
+                  <div className="text-sub text-sm md:text-base font-medium">🔒 Image Locked</div>
+                  <div className="text-sub text-xs md:text-sm mt-1">NDA Restrictions</div>
+                  <div className="text-sub text-xs mt-2">Clamp Front View</div>
                 </div>
               </div>
-              <div className="rounded-lg overflow-hidden bg-gray-100 border-2 border-gray-300 flex items-center justify-center h-48 md:h-64">
+              <div className="rounded-lg overflow-hidden bg-panel border-2 border-dash flex items-center justify-center h-48 md:h-64">
                 <div className="text-center p-4">
-                  <div className="text-gray-600 text-sm md:text-base font-medium">🔒 Image Locked</div>
-                  <div className="text-gray-500 text-xs md:text-sm mt-1">NDA Restrictions</div>
-                  <div className="text-gray-400 text-xs mt-2">Clamp Down View</div>
+                  <div className="text-sub text-sm md:text-base font-medium">🔒 Image Locked</div>
+                  <div className="text-sub text-xs md:text-sm mt-1">NDA Restrictions</div>
+                  <div className="text-sub text-xs mt-2">Clamp Down View</div>
                 </div>
               </div>
             </div>
@@ -142,9 +142,9 @@ function FluxMarine() {
           {/* Electric Motor Dynamometer Testing Section */}
           {/* 
           <section className="space-y-4 md:space-y-6">
-            <h2 className="text-xl md:text-2xl font-bold text-black">Dynamometer Testing</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-ink">Dynamometer Testing</h2>
 
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 Ran comprehensive validation tests on both prototype and existing electric outboard motors using an in-house built dynamometer.
               </p>
@@ -158,11 +158,11 @@ function FluxMarine() {
               </p>
             </div>
 
-            <div className="rounded-lg overflow-hidden bg-gray-100 border-2 border-gray-300 flex items-center justify-center h-64 md:h-80">
+            <div className="rounded-lg overflow-hidden bg-panel border-2 border-dash flex items-center justify-center h-64 md:h-80">
               <div className="text-center p-4">
-                <div className="text-gray-600 text-sm md:text-base font-medium">🔒 Image Locked</div>
-                <div className="text-gray-500 text-xs md:text-sm mt-1">NDA Restrictions</div>
-                <div className="text-gray-400 text-xs mt-2">Dynamometer Testing Setup</div>
+                <div className="text-sub text-sm md:text-base font-medium">🔒 Image Locked</div>
+                <div className="text-sub text-xs md:text-sm mt-1">NDA Restrictions</div>
+                <div className="text-sub text-xs mt-2">Dynamometer Testing Setup</div>
               </div>
             </div>
           </section>
@@ -172,7 +172,7 @@ function FluxMarine() {
 
           {/* Pictures from the Water */}
           <section className="space-y-4 md:space-y-6">
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 <strong>Pictures from the Water</strong>
               </p>
@@ -217,7 +217,7 @@ function FluxMarine() {
           <div className="pt-6 md:pt-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm md:text-base text-gray-700 hover:text-black transition-colors underline underline-offset-4 font-medium"
+              className="inline-flex items-center gap-2 text-sm md:text-base text-text hover:text-ink transition-colors underline underline-offset-4 font-medium"
             >
               <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
               Back to Portfolio
@@ -225,7 +225,7 @@ function FluxMarine() {
           </div>
 
           {/* Copyright Footer */}
-          <div className="text-center text-sm text-gray-500 mt-8 md:mt-12">
+          <div className="text-center text-sm text-sub mt-8 md:mt-12">
             © 2026 Eshwar Pamula
           </div>
         </div>

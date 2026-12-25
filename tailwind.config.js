@@ -16,6 +16,24 @@ export default {
           sm: 'calc(var(--radius) - 4px)'
        },
        colors: {
+          // Theme colors: values for cream and night live in src/index.css
+          paper: 'var(--paper)',
+          ink: 'var(--ink)',
+          text: 'var(--text)',
+          sub: 'var(--sub)',
+          body2: 'var(--body2)',
+          rule: 'var(--rule)',
+          line: 'var(--line)',
+          dash: 'var(--dash)',
+          panel: 'var(--panel)',
+          hover: 'var(--hover)',
+          btnb: 'var(--btnb)',
+          strong: 'var(--strong)',
+          pillbg: 'var(--pillbg)',
+          pillfg: 'var(--pillfg)',
+          well: 'var(--well)',
+          cell: 'var(--cell)',
+          beli: 'var(--beli)',
           background: 'hsl(var(--background))',
           foreground: 'hsl(var(--foreground))',
           card: {

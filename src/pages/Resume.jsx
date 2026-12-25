@@ -3,18 +3,18 @@ import Header from '../components/Header';
 
 function Resume() {
   return (
-    <div className="min-h-screen flex flex-col pt-12 sm:pt-20 md:pt-[85px]">
+    <div className="min-h-screen flex flex-col bg-paper text-text">
       <Header />
 
       {/* Full-screen PDF viewer */}
       <iframe
         src="/logos/resume.pdf"
-        className="w-full h-[800px] md:h-[1000px]"
+        className="mt-6 w-full h-[800px] md:h-[1000px]"
         title="Resume"
       />
 
       {/* Copyright Footer */}
-      <div className="text-center text-sm text-gray-500 mt-8 md:mt-12">
+      <div className="text-center text-sm text-sub mt-8 md:mt-12">
         © 2026 Eshwar Pamula
       </div>
     </div>

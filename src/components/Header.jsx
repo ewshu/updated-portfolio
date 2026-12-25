@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react"
+import ThemeSwitch from "./ThemeSwitch"
+
 export function NavLink({ label, href }) {
   const isExternal = href.startsWith("http");
   return (
@@ -5,32 +8,56 @@ export function NavLink({ label, href }) {
       href={href}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
-      className="px-1 sm:px-2 md:px-3 py-0.5 sm:py-1.5 md:py-2 rounded-md text-[10px] sm:text-sm text-gray-600 hover:text-black hover:bg-gray-200 transition-colors"
+      className="px-[10px] py-1.5 rounded-md text-[15px] text-sub hover:bg-hover transition-colors"
     >
       {label}
     </a>
   )
 }
 
-// Fixed top nav bar, shared by every page
-function Header() {
+// The visitor's local time, ticking every second
+function Clock() {
+  const [now, setNow] = useState(() => new Date())
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(id)
+  }, [])
+
   return (
-    <header className="fixed top-0 left-0 right-0 bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)] z-50 border-b border-gray-100">
-      <nav className="w-full py-2 sm:py-5 px-2 sm:px-4 flex flex-row items-center justify-between max-w-3xl mx-auto">
-        <a
-          href="/"
-          className="main-title text-base sm:text-2xl md:text-3xl flex-shrink-0 hover:opacity-80 transition"
-          style={{ fontFamily: "'Instrument Serif', 'Times New Roman', serif", fontWeight: 400 }}
-        >
-          Eshwar Pamula
-        </a>
-        <div className="flex items-center gap-1 sm:gap-8">
-          <NavLink label="About" href="/about" />
-          <NavLink label="Resume" href="/resume" />
-          <NavLink label="Portfolio" href="/#projects" />
-          <NavLink label="Photos" href="/photos" />
+    <span className="tabular-nums whitespace-nowrap">
+      {now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short' })}
+    </span>
+  )
+}
+
+// Shared by every page. `wide` matches the wider column of the project pages.
+function Header({ wide = false }) {
+  return (
+    <header className={`container mx-auto text-text ${wide ? "px-4" : "max-w-3xl px-2 sm:px-4"}`}>
+      <div className={wide ? "max-w-4xl mx-auto" : ""}>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 pt-6 sm:pt-8 text-[15px] max-[760px]:text-[14px] text-sub">
+          <a
+            href="/"
+            className="justify-self-start text-[30px] max-[760px]:text-[26px] leading-tight text-ink hover:opacity-80 transition-opacity"
+            style={{ fontFamily: "'Instrument Serif', 'Times New Roman', serif", fontWeight: 400 }}
+          >
+            Eshwar Pamula
+          </a>
+          <div className="justify-self-end flex"><ThemeSwitch /></div>
+          <span>Boston, MA</span>
+          <Clock />
         </div>
-      </nav>
+        <nav className="mt-4 pb-2 border-b border-line">
+          {/* Pull the links left by their padding so "About" lines up with the name */}
+          <div className="flex items-center gap-1 -ml-[10px]">
+            <NavLink label="About" href="/about" />
+            <NavLink label="Resume" href="/resume" />
+            <NavLink label="Portfolio" href="/portfolio" />
+            <NavLink label="Photos" href="/photos" />
+          </div>
+        </nav>
+      </div>
     </header>
   )
 }

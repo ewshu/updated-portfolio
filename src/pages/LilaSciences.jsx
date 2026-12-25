@@ -4,19 +4,19 @@ import Header from "../components/Header"
 
 function LilaSciences() {
   return (
-    <div className="min-h-screen bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)] pt-12 sm:pt-20">
-      <Header />
+    <div className="min-h-screen bg-paper text-text">
+      <Header wide />
 
       <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="max-w-4xl mx-auto space-y-4 md:space-y-5">
           <header className="space-y-2 md:space-y-3">
-            <h1 className="text-2xl md:text-4xl font-bold text-black">Lila Sciences</h1>
-            <p className="text-sm md:text-base text-gray-600">Mechanical Engineer I | 2026 – present</p>
+            <h1 className="text-2xl md:text-4xl font-bold text-ink">Lila Sciences</h1>
+            <p className="text-sm md:text-base text-sub">Mechanical Engineer I | 2026 – present</p>
           </header>
 
           {/* Overview Section */}
           <section className="space-y-4 md:space-y-5">
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 <em>Due to NDA restrictions, I cannot share images or disclose all technical projects or proprietary information from my work at Lila Sciences.</em>
               </p>
@@ -39,7 +39,7 @@ function LilaSciences() {
           <div className="pt-6 md:pt-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm md:text-base text-gray-700 hover:text-black transition-colors underline underline-offset-4 font-medium"
+              className="inline-flex items-center gap-2 text-sm md:text-base text-text hover:text-ink transition-colors underline underline-offset-4 font-medium"
             >
               <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
               Back to Portfolio
@@ -47,7 +47,7 @@ function LilaSciences() {
           </div>
 
           {/* Copyright Footer */}
-          <div className="text-center text-sm text-gray-500 mt-8 md:mt-12">
+          <div className="text-center text-sm text-sub mt-8 md:mt-12">
             © 2026 Eshwar Pamula
           </div>
         </div>
