@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Eshwar Pamula</title>
+    <script>
+      // Set the theme before anything paints, so night mode never flashes cream
+      (function () {
+        var theme = "cream"
+        try {
+          if (localStorage.getItem("theme") === "night") theme = "night"
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

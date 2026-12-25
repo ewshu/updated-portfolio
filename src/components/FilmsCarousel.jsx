@@ -20,9 +20,9 @@ function FilmCardLB({ title, poster }) {
       href={`https://www.google.com/search?q=${encodeURIComponent(title)}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex flex-col items-center min-w-[40px] sm:min-w-[48px] md:min-w-[70px] lg:min-w-[90px] max-w-[90px] transition-opacity duration-200 hover:opacity-70"
+      className="flex flex-col items-center min-w-[70px] lg:min-w-[90px] max-w-[90px] max-[760px]:min-w-[80px] max-[760px]:max-w-[80px] transition-opacity duration-200 hover:opacity-70"
     >
-      <div className="rounded-lg overflow-hidden shadow-sm border border-gray-200 aspect-[2/3] w-full bg-white">
+      <div className="rounded-lg overflow-hidden shadow-sm border border-line aspect-[2/3] w-full bg-cell">
         <img src={poster} alt={title} className="w-full h-full object-cover" />
       </div>
     </a>
@@ -32,11 +32,12 @@ function FilmCardLB({ title, poster }) {
 // Four copies of the list make the loop seamless. With reduced motion the
 // animation stops, only the first copy shows, and the row scrolls by hand.
 // Animation and edge fade styles live in index.css.
-function FilmsCarousel() {
+// `smallHeading` switches to the uppercase label used on the About page
+function FilmsCarousel({ smallHeading = false }) {
   return (
     <section id="films" className="mt-4">
-      <h2 className="section-heading">Favorite Media</h2>
-      <div className="border-t border-dotted border-gray-400 mb-2"></div>
+      <h2 className={smallHeading ? "small-heading mb-2" : "section-heading"}>Favorite Media</h2>
+      <div className="border-t border-dotted border-rule mb-2"></div>
       <div className="films-viewport relative">
         <div className="flex animate-scroll gap-3 sm:gap-4">
           {[0, 1, 2, 3].map((copy) => movies.map((movie) => (

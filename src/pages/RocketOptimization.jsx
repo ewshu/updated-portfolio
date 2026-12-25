@@ -4,19 +4,19 @@ import Header from "../components/Header"
 
 function RocketOptimization() {
   return (
-    <div className="min-h-screen bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)] pt-12 sm:pt-20">
-      <Header />
+    <div className="min-h-screen bg-paper text-text">
+      <Header wide />
 
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto space-y-7">
           <header className="space-y-3">
-            <h1 className="text-4xl font-bold text-black">Rocket Landing Trajectory Optimization</h1>
-            <p className="text-gray-600">Physics-based predictive models for SpaceX Starship landing</p>
+            <h1 className="text-4xl font-bold text-ink">Rocket Landing Trajectory Optimization</h1>
+            <p className="text-sub">Physics-based predictive models for SpaceX Starship landing</p>
           </header>
 
           {/* Project Overview */}
           <section className="space-y-5">
-            <div className="space-y-4 text-gray-700">
+            <div className="space-y-4 text-text">
               <p>
                 During Starship SN15's scrubbed launch window, I developed a 2D simulation of its landing maneuver. After optimizing the flight dynamics model, I recreated the vehicle's signature "belly flop" to vertical landing sequence.
               </p>
@@ -28,13 +28,13 @@ function RocketOptimization() {
 
           {/* Understanding Optimal Trajectories */}
           <section className="space-y-6">
-            <h2 className="text-2xl font-bold text-black">Understanding Optimal Trajectories</h2>
-            <div className="space-y-4 text-gray-700">
+            <h2 className="text-2xl font-bold text-ink">Understanding Optimal Trajectories</h2>
+            <div className="space-y-4 text-text">
               <p>
                 In trajectory optimization, "optimal" refers to finding the best path to achieve a goal. Consider walking to your fridge - while countless paths exist, some are better than others.
               </p>
 
-              <div className="rounded-lg overflow-hidden shadow-md border border-gray-200 bg-white">
+              <div className="rounded-lg overflow-hidden shadow-md border border-line bg-cell">
                 <img
                   src="/logos/rocketrajectory.webp"
                   alt="Rocket trajectory optimization diagram"
@@ -56,14 +56,14 @@ function RocketOptimization() {
 
           {/* Code Section */}
           <section className="space-y-6">
-            <h2 className="text-2xl font-bold text-black">Trajectory Optimization Code</h2>
-            <div className="space-y-4 text-gray-700">
+            <h2 className="text-2xl font-bold text-ink">Trajectory Optimization Code</h2>
+            <div className="space-y-4 text-text">
               <p>
                 While waiting for Starship SN15's launch (which was ultimately scrubbed), I developed a physics-based optimization model to simulate its distinctive landing maneuver. Here's the key code that made it work:
               </p>
 
-              <div className="bg-gray-800 rounded-lg p-6 shadow-md">
-                <pre className="text-sm text-gray-100 font-mono overflow-x-auto p-4">
+              <div className="bg-pillbg rounded-lg p-6 shadow-md">
+                <pre className="text-sm text-pillfg font-mono overflow-x-auto p-4">
                   <code>{`# Physical parameters for Starship
 self.m = 100000  # kg (total mass)
 self.length = 50  # m
@@ -74,8 +74,8 @@ self.max_gimbal = np.deg2rad(20)`}</code>
 
               <p>The optimization minimized a cost function balancing engine effort and stability:</p>
 
-              <div className="bg-gray-800 rounded-lg p-6 shadow-md">
-                <pre className="text-sm text-gray-100 font-mono overflow-x-auto p-4">
+              <div className="bg-pillbg rounded-lg p-6 shadow-md">
+                <pre className="text-sm text-pillfg font-mono overflow-x-auto p-4">
                   <code>{`cost = 0
 for i in range(self.N - 1):
     cost += U[0, i] ** 2  # Minimize thrust
@@ -92,8 +92,8 @@ for i in range(self.N - 1):
 
           {/* Video Section */}
           <section className="space-y-6">
-            <h2 className="text-2xl font-bold text-black">Animated Trajectory</h2>
-            <div className="rounded-lg overflow-hidden shadow-md border border-gray-200 bg-white">
+            <h2 className="text-2xl font-bold text-ink">Animated Trajectory</h2>
+            <div className="rounded-lg overflow-hidden shadow-md border border-line bg-cell">
               <video
                 autoPlay
                 loop
@@ -111,7 +111,7 @@ for i in range(self.N - 1):
           <div className="pt-6 md:pt-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm md:text-base text-gray-700 hover:text-black transition-colors underline underline-offset-4 font-medium"
+              className="inline-flex items-center gap-2 text-sm md:text-base text-text hover:text-ink transition-colors underline underline-offset-4 font-medium"
             >
               <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
               Back to Portfolio
@@ -119,7 +119,7 @@ for i in range(self.N - 1):
           </div>
 
           {/* Copyright Footer */}
-          <div className="text-center text-sm text-gray-500 mt-8 md:mt-12">
+          <div className="text-center text-sm text-sub mt-8 md:mt-12">
             © 2026 Eshwar Pamula
           </div>
         </div>

@@ -4,26 +4,26 @@ import Header from "../components/Header"
 
 function FormulaBuckeyes() {
   return (
-    <div className="min-h-screen bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)] pt-12 sm:pt-20">
-      <Header />
+    <div className="min-h-screen bg-paper text-text">
+      <Header wide />
 
       <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="max-w-4xl mx-auto space-y-4 md:space-y-5">
           <header className="space-y-2 md:space-y-3">
-            <h1 className="text-2xl md:text-4xl font-bold text-black">Formula Buckeyes FSAE</h1>
-            <p className="text-sm md:text-base text-gray-600">Suspension Design | 2022-2024</p>
+            <h1 className="text-2xl md:text-4xl font-bold text-ink">Formula Buckeyes FSAE</h1>
+            <p className="text-sm md:text-base text-sub">Suspension Design | 2022-2024</p>
           </header>
 
           {/* Overview Section */}
           <section className="space-y-4 md:space-y-5">
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 Have been on the suspension team of Formula Buckeyes FSAE for 2.5 years.Helped secure
                 3rd place overall at FSAE Michigan 2023, our highest finish since 2001, followed by a 1st place overall in 2024.
               </p>
 
-              <h3 className="text-lg md:text-xl font-semibold text-black mt-4 md:mt-6">My Work</h3>
-              <ul className="list-disc list-inside space-y-2 md:space-y-3 ml-0 text-gray-700">
+              <h3 className="text-lg md:text-xl font-semibold text-ink mt-4 md:mt-6">My Work</h3>
+              <ul className="list-disc list-inside space-y-2 md:space-y-3 ml-0 text-text">
                 <p>Machined uprights, mounts, and suspension hard points using mill and lathe operations.
                 Designed and implemented adjustable anti-roll bar systems for both front and rear suspensions</p>
               </ul>
@@ -34,15 +34,15 @@ function FormulaBuckeyes() {
 
           {/* Anti-Roll Bar Section */}
           <section className="space-y-4 md:space-y-6">
-            <h2 className="text-xl md:text-2xl font-bold text-black">Front Anti-Roll Bar</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-ink">Front Anti-Roll Bar</h2>
 
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 I designed adjustable anti-roll bar (ARB) systems for both front suspensions to fine-tune
                 the vehicle's handling characteristics and lateral load transfer distribution.
               </p>
 
-              <ul className="list-disc list-inside space-y-1.5 md:space-y-2 ml-2 md:ml-4 text-gray-700">
+              <ul className="list-disc list-inside space-y-1.5 md:space-y-2 ml-2 md:ml-4 text-text">
                 <li>Front ARB features multiple adjustment points to modify lateral load transfer distribution. Allowed for a wide enough adjustment range to achieve over/under-steer at any time according to driver preference.</li>
                 <li>Chassis design was analyzed to ensure torsional stiffness did not compromise ARB effectiveness</li>
                 <li>Three front inboard mounting positions for additional tuning capability for load transfer</li>
@@ -55,7 +55,7 @@ function FormulaBuckeyes() {
                 <img
                   src="/logos/arb1.png"
                   alt="Front Anti-Roll Bar"
-                  className="w-full h-auto object-cover"
+                  className="bg-well w-full h-auto object-cover"
                 />
               </div>
               <div className="rounded-lg overflow-hidden">
@@ -85,7 +85,7 @@ function FormulaBuckeyes() {
               </div>
             </div>
 
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 Using a T-bar setup in the front leads to a longer moment arm. Wanted to keep height below the top of the chassis.
               </p>
@@ -109,7 +109,7 @@ function FormulaBuckeyes() {
               </div>
             </div>
 
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 The theoretical roll stiffness without ARB (excluding tire) was 702 N⋅m/rad, with measured values at 738 N⋅m/rad. 
                 With the front ARB implemented, theoretical roll stiffness increased to 752 N⋅m/rad, while measured values reached 796.85 N⋅m/rad.
@@ -120,7 +120,7 @@ function FormulaBuckeyes() {
 
           {/* Competition Photos */}
           <section className="space-y-4 md:space-y-6">
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 Some images from the competition:
               </p>
@@ -188,7 +188,7 @@ function FormulaBuckeyes() {
           <div className="pt-6 md:pt-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm md:text-base text-gray-700 hover:text-black transition-colors underline underline-offset-4 font-medium"
+              className="inline-flex items-center gap-2 text-sm md:text-base text-text hover:text-ink transition-colors underline underline-offset-4 font-medium"
             >
               <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
               Back to Portfolio
@@ -196,7 +196,7 @@ function FormulaBuckeyes() {
           </div>
 
           {/* Copyright Footer */}
-          <div className="text-center text-sm text-gray-500 mt-8 md:mt-12">
+          <div className="text-center text-sm text-sub mt-8 md:mt-12">
             © 2026 Eshwar Pamula
           </div>
         </div>

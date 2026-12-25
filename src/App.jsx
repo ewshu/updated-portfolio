@@ -31,15 +31,15 @@ const otherExperience = [
 
 function App() {
   return (
-    <div className="bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)] min-h-screen">
+    <div className="bg-paper text-text min-h-screen">
       <Header />
 
-      <main className="container mx-auto max-w-3xl px-2 sm:px-4 pt-16 sm:pt-24 pb-4 md:pb-6">
+      <main className="container mx-auto max-w-3xl px-2 sm:px-4 pt-6 sm:pt-8 pb-4 md:pb-6">
         {/* About/Intro */}
         <section id="about" className="mb-6 sm:mb-8">
-          <p className="text-[21px] font-medium leading-snug text-[#111] mb-3">Mechanical Engineer at Lila Sciences building autonomous labs.</p>
-          <p className="mb-2 text-xs sm:text-sm md:text-base">You can find me on <a href="https://www.linkedin.com/in/eshwarpamula/" target="_blank" rel="noopener noreferrer" className="underline hover:text-black">LinkedIn</a> or reach out at <a href="mailto:eshwar.pamula@gmail.com" className="underline hover:text-black">eshwar.pamula@gmail.com</a>.</p>
-          <p className="mb-2 text-xs sm:text-sm md:text-base">To download a PDF of my portfolio, <a href="/logos/portfolio.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:text-black">click here</a>.</p>
+          <p className="text-[21px] max-[760px]:text-[19px] font-medium leading-snug text-ink mb-3">Mechanical Engineer at Lila Sciences building autonomous labs.</p>
+          <p className="mb-2 text-xs sm:text-sm md:text-base">You can find me on <a href="https://www.linkedin.com/in/eshwarpamula/" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">LinkedIn</a> or reach out at <a href="mailto:eshwar.pamula@gmail.com" className="underline hover:text-ink">eshwar.pamula@gmail.com</a>.</p>
+          <p className="mb-2 text-xs sm:text-sm md:text-base">To download a PDF of my portfolio, <a href="/logos/portfolio.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">click here</a>.</p>
         </section>
 
         <Portfolio />
@@ -82,9 +82,9 @@ function Project({ title, link, description }) {
         className="font-medium hover:underline underline-offset-4 text-sm md:text-base"
       >
         {title}
-        <ArrowUpRight className="inline ml-1 h-3 w-3 md:h-4 md:w-4 text-muted-foreground" />
+        <ArrowUpRight className="inline ml-1 h-3 w-3 md:h-4 md:w-4 text-sub" />
       </a>
-      <p className="text-xs md:text-sm text-muted-foreground">{description}</p>
+      <p className="text-xs md:text-sm text-sub">{description}</p>
     </div>
   )
 }
@@ -94,12 +94,12 @@ function Experience({ title, subtitle, logo, link, bg }) {
 
   return (
     <div className="flex items-center gap-2 sm:gap-4">
-      <a href={link} target="_blank" rel="noopener noreferrer" className="w-5 h-5 sm:w-10 sm:h-10 rounded-md p-0.5 sm:p-1 flex items-center justify-center transition-all hover:brightness-90 border border-gray-200" style={{ backgroundColor: bgColor }}>
+      <a href={link} target="_blank" rel="noopener noreferrer" className="w-5 h-5 sm:w-10 sm:h-10 rounded-md p-0.5 sm:p-1 flex items-center justify-center transition-all hover:brightness-90 border border-line" style={{ backgroundColor: bgColor }}>
         {logo && <img src={logo} alt={title} className="w-3 h-3 sm:w-8 sm:h-8 object-contain" />}
       </a>
       <div>
-        <p className="text-[9.5px] sm:text-base text-black font-medium">{title}</p>
-        <p className="text-[9.5px] sm:text-sm text-gray-600">{subtitle}</p>
+        <p className="text-[9.5px] sm:text-base text-ink font-medium">{title}</p>
+        <p className="text-[9.5px] sm:text-sm text-sub">{subtitle}</p>
       </div>
     </div>
   )
@@ -108,11 +108,11 @@ function Experience({ title, subtitle, logo, link, bg }) {
 function Research({ title, link, description }) {
   return (
     <div className="space-y-0.5 sm:space-y-1">
-      <a href={link} target="_blank" rel="noopener noreferrer" className="font-medium text-black hover:underline underline-offset-4 text-[9.5px] sm:text-base">
+      <a href={link} target="_blank" rel="noopener noreferrer" className="font-medium text-ink hover:underline underline-offset-4 text-[9.5px] sm:text-base">
         {title}
-        <ArrowUpRight className="inline ml-0.5 sm:ml-1 h-2 w-2 sm:h-4 sm:w-4 text-gray-600" />
+        <ArrowUpRight className="inline ml-0.5 sm:ml-1 h-2 w-2 sm:h-4 sm:w-4 text-sub" />
       </a>
-      <p className="text-[9.5px] sm:text-sm text-gray-600">{description}</p>
+      <p className="text-[9.5px] sm:text-sm text-sub">{description}</p>
     </div>
   )
 }
@@ -124,23 +124,23 @@ function SectionList({ id, title, items, resumeLink, isWork, className }) {
       <div className="flex items-center justify-between mb-0">
         <h2 className="section-heading">{title}</h2>
         {resumeLink && (
-          <a href={resumeLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg text-[9.5px] sm:text-xs font-normal bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors border border-gray-200">
+          <a href={resumeLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-lg text-[9.5px] sm:text-xs font-normal bg-panel text-text hover:bg-hover transition-colors border border-line">
             <ArrowUpRight className="w-2 h-2 sm:w-3 sm:h-3 mr-0.5 sm:mr-1" /> Resume
           </a>
         )}
       </div>
-      <div className="border-t border-dotted border-gray-400 mb-0"></div>
-      <ul className="divide-y divide-dashed divide-gray-300">
+      <div className="border-t border-dotted border-rule mb-0"></div>
+      <ul className="divide-y divide-dashed divide-dash">
         {items.map((item) => (
             <li key={item.title} className="flex flex-col">
               <div
                 className="flex items-center justify-between px-0 py-1 text-[12px] sm:text-sm w-full"
                 style={{ minHeight: '28px' }}
               >
-                <div className="flex items-center min-w-0 gap-1 sm:gap-2">
+                <div className="flex items-center min-w-0 gap-2 max-[760px]:gap-3">
                   {item.logo && (
-                    <a href={item.link} target="_blank" rel="noopener noreferrer" className={`w-4 h-4 sm:w-7 sm:h-7 rounded-md flex items-center justify-center border border-gray-200 transition-all hover:brightness-90 ${item.logoCover ? 'p-0 overflow-hidden' : 'p-0.5 sm:p-1'}`} style={{ backgroundColor: item.bg || '#fff' }}>
-                      <img src={item.logo} alt={item.title} className={item.logoCover ? 'w-full h-full object-cover' : 'w-3 h-3 sm:w-5 sm:h-5 object-contain'} />
+                    <a href={item.link} target="_blank" rel="noopener noreferrer" className={`flex-shrink-0 w-7 h-7 max-[760px]:w-10 max-[760px]:h-10 rounded-md max-[760px]:rounded-[8px] flex items-center justify-center border border-line transition-all hover:brightness-90 ${item.logoCover ? 'p-0 overflow-hidden' : 'p-1'}`} style={{ backgroundColor: item.bg || '#fff' }}>
+                      <img src={item.logo} alt={item.title} className={item.logoCover ? 'w-full h-full object-cover' : 'w-5 h-5 max-[760px]:w-[30px] max-[760px]:h-[30px] max-w-none object-contain'} />
                     </a>
                   )}
                   <div className="flex flex-col min-w-0">
@@ -164,7 +164,7 @@ function SectionList({ id, title, items, resumeLink, isWork, className }) {
                 )}
               </div>
               {isWork && item.desc && (
-                <p className="pl-5 sm:pl-9 pb-2 text-[13px] sm:text-sm text-gray-700">{item.desc}</p>
+                <p className="pl-9 max-[760px]:pl-[52px] pb-2 text-[13px] sm:text-sm text-text">{item.desc}</p>
               )}
             </li>
         ))}

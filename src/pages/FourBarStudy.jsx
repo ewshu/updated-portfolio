@@ -6,16 +6,16 @@ function FourBarStudy() {
   const { theme } = useTheme()
 
   return (
-    <div className="min-h-screen bg-background transition-colors duration-300 pt-12 sm:pt-20">
-      <Header />
+    <div className="min-h-screen bg-paper transition-colors duration-300">
+      <Header wide />
 
       <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="max-w-4xl mx-auto space-y-6 md:space-y-8">
-          <Link to="/" className="text-sm md:text-base text-foreground hover:text-slate-400">← Back to Home</Link>
-          <h1 className="text-2xl md:text-4xl font-bold text-foreground text-center">Four Bar Mechanism Motion Study</h1>
+          <Link to="/" className="text-sm md:text-base text-ink hover:text-sub">← Back to Home</Link>
+          <h1 className="text-2xl md:text-4xl font-bold text-ink text-center">Four Bar Mechanism Motion Study</h1>
 
           {/* Project Overview */}
-          <div className="space-y-4 text-foreground">
+          <div className="space-y-4 text-ink">
             <p className="text-sm md:text-base">
               The goal of this project was to assemble a Four-Bar Mechanism with provided parts and perform a motion study
               to observe how the parts interact with each other, obtaining quantitative data on metrics such as torque,
@@ -42,7 +42,7 @@ function FourBarStudy() {
                 <img
                   src="/logos/4bar1.png"
                   alt="Four Bar Mechanism Assembly"
-                  className="w-full h-auto"
+                  className="bg-well w-full h-auto"
                 />
               </div>
             </div>
@@ -85,7 +85,7 @@ function FourBarStudy() {
                     className="w-full h-auto"
                   />
                 </div>
-                <div className="rounded-lg overflow-hidden shadow-lg bg-slate-800">
+                <div className="rounded-lg overflow-hidden shadow-lg bg-cell">
                   <img
                     src="/logos/4bar3.webp"
                     alt="Motion Analysis Graph 2"
@@ -103,14 +103,14 @@ function FourBarStudy() {
                   <img
                     src="/logos/4bar4.webp"
                     alt="Torque Analysis Graph 1"
-                    className="w-full h-auto"
+                    className="bg-well w-full h-auto"
                   />
                 </div>
                 <div className="rounded-lg overflow-hidden shadow-lg">
                   <img
                     src="/logos/4bar5.webp"
                     alt="Torque Analysis Graph 2"
-                    className="w-full h-auto"
+                    className="bg-well w-full h-auto"
                   />
                 </div>
               </div>
@@ -125,7 +125,7 @@ function FourBarStudy() {
                 <img
                   src="/logos/4bar6.webp"
                   alt="Force Analysis Results"
-                  className="w-full h-auto"
+                  className="bg-well w-full h-auto"
                 />
               </div>
             </div>
@@ -142,7 +142,7 @@ function FourBarStudy() {
           </div>
 
           {/* Copyright Footer */}
-          <div className="text-center text-sm text-gray-500 mt-8 md:mt-12">
+          <div className="text-center text-sm text-sub mt-8 md:mt-12">
             © 2026 Eshwar Pamula
           </div>
         </div>

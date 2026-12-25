@@ -4,21 +4,21 @@ import Header from "../components/Header"
 
 function ArduinoProjects() {
   return (
-    <div className="min-h-screen bg-[hsl(45,30%,94%)] text-[hsl(0,0%,20%)] pt-12 sm:pt-20">
-      <Header />
+    <div className="min-h-screen bg-paper text-text">
+      <Header wide />
 
       <div className="container mx-auto px-4 py-8 md:py-12">
         <div className="max-w-4xl mx-auto space-y-5 md:space-y-7">
           <header className="space-y-2 md:space-y-3">
-            <h1 className="text-2xl md:text-4xl font-bold text-black">Arduino Projects</h1>
-            <p className="text-sm md:text-base text-gray-600">Smart home automation and security solutions built with Arduino</p>
+            <h1 className="text-2xl md:text-4xl font-bold text-ink">Arduino Projects</h1>
+            <p className="text-sm md:text-base text-sub">Smart home automation and security solutions built with Arduino</p>
           </header>
 
           {/* RFID Door Lock Section */}
           <section className="space-y-6 md:space-y-8">
-            <h2 className="text-xl md:text-2xl font-bold text-black">RFID Door Locking System</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-ink">RFID Door Locking System</h2>
 
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 Developed an automatic RFID door locking system for my room during Summer 2024, integrating both
                 hardware and software components into one solution. The design
@@ -32,7 +32,7 @@ function ArduinoProjects() {
               <p>
                 Key components include:
               </p>
-              <ul className="list-disc list-inside space-y-1 ml-2 md:ml-4 text-gray-700">
+              <ul className="list-disc list-inside space-y-1 ml-2 md:ml-4 text-text">
                 <li>Arduino Nano microcontroller</li>
                 <li>MFRC522 RFID reader module</li>
                 <li>Continuous rotation servo motor</li>
@@ -79,13 +79,13 @@ function ArduinoProjects() {
 
           {/* Automatic Blind Control Section */}
           <section className="space-y-6 md:space-y-8">
-            <h2 className="text-xl md:text-2xl font-bold text-black">Voice-Controlled Smart Blinds</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-ink">Voice-Controlled Smart Blinds</h2>
 
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-gray-700">
+            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
               <p>
                 For my ME 2900 (Introduction to Mechanical Design) project, I designed and built a voice-controlled blind opener that
                 integrates with Amazon Alexa. This system allows for hands-free operation of window blinds
-                through simple voice commands or scheduled routines. Shoutout to  <a href="https://www.linkedin.com/in/shahil-merchant/" target="_blank" rel="noopener noreferrer" className="font-extrabold hover:text-black transition-colors hover:underline">Shahil Merchant</a> (ECE) for his help with the code.
+                through simple voice commands or scheduled routines. Shoutout to  <a href="https://www.linkedin.com/in/shahil-merchant/" target="_blank" rel="noopener noreferrer" className="font-extrabold hover:text-ink transition-colors hover:underline">Shahil Merchant</a> (ECE) for his help with the code.
               </p>
               <p>
                 The design utilizes a NEMA 17 stepper motor for precise control over the blind position,
@@ -95,7 +95,7 @@ function ArduinoProjects() {
               <p>
                 Technical components include:
               </p>
-              <ul className="list-disc list-inside space-y-1 ml-2 md:ml-4 text-gray-700">
+              <ul className="list-disc list-inside space-y-1 ml-2 md:ml-4 text-text">
                 <li>NEMA 17 Stepper Motor for precise rotational control</li>
                 <li>Arduino Uno as the main controller</li>
                 <li>Adafruit Motor Shield for stepper motor driving</li>
@@ -122,25 +122,25 @@ function ArduinoProjects() {
             {/* Grid of 4 Smaller Images - Centered */}
             <div className="max-w-2xl mx-auto mb-4 md:mb-6">
               <div className="grid grid-cols-2 gap-3 md:gap-4">
-                <div className="rounded-lg overflow-hidden shadow-md border">
+                <div className="rounded-lg overflow-hidden shadow-md border border-line">
                   <img
                     src="/logos/1blinds.png"
                     alt="Smart Blinds Component Assembly"
-                    className="w-full h-auto object-cover aspect-square"
+                    className="bg-well w-full h-auto object-cover aspect-square"
                   />
                 </div>
-                <div className="rounded-lg overflow-hidden shadow-md border">
+                <div className="rounded-lg overflow-hidden shadow-md border border-line">
                   <img
                     src="/logos/2blinds.png"
                     alt="Smart Blinds Motor Mount"
-                    className="w-full h-auto object-cover aspect-square"
+                    className="bg-well w-full h-auto object-cover aspect-square"
                   />
                 </div>
-                <div className="rounded-lg shadow-md border flex items-center justify-center overflow-hidden aspect-square">
+                <div className="rounded-lg shadow-md border border-line flex items-center justify-center overflow-hidden aspect-square">
                   <img
                     src="/logos/3blinds.png"
                     alt="Smart Blinds Circuit Assembly"
-                    className="w-3/4 h-3/4 object-contain"
+                    className="bg-well w-3/4 h-3/4 object-contain"
                   />
                 </div>
                 <div className="rounded-lg overflow-hidden">
@@ -158,7 +158,7 @@ function ArduinoProjects() {
           <div className="pt-6 md:pt-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm md:text-base text-gray-700 hover:text-black transition-colors underline underline-offset-4 font-medium"
+              className="inline-flex items-center gap-2 text-sm md:text-base text-text hover:text-ink transition-colors underline underline-offset-4 font-medium"
             >
               <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
               Back to Portfolio
@@ -166,7 +166,7 @@ function ArduinoProjects() {
           </div>
 
           {/* Copyright Footer */}
-          <div className="text-center text-sm text-gray-500 mt-8 md:mt-12">
+          <div className="text-center text-sm text-sub mt-8 md:mt-12">
             © 2026 Eshwar Pamula
           </div>
         </div>
