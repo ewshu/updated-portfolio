@@ -20,7 +20,7 @@ function Photos() {
       <Header />
 
       {/* Page Body */}
-      <main className="container mx-auto max-w-3xl px-2 sm:px-4 pt-6 sm:pt-8 pb-4 md:pb-6">
+      <main className="container mx-auto max-w-3xl px-4 max-[760px]:px-7 pt-6 sm:pt-8 pb-4 md:pb-6">
         <p className="text-sm md:text-base mb-6 md:mb-8">
           I love to shoot film (35mm) on my Minolta SRT & Nikon N8008. Here are some of my faves.
         </p>

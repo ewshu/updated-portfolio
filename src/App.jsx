@@ -34,7 +34,7 @@ function App() {
     <div className="bg-paper text-text min-h-screen">
       <Header />
 
-      <main className="container mx-auto max-w-3xl px-2 sm:px-4 pt-6 sm:pt-8 pb-4 md:pb-6">
+      <main className="container mx-auto max-w-3xl px-4 max-[760px]:px-7 pt-6 sm:pt-8 pb-4 md:pb-6">
         {/* About/Intro */}
         <section id="about" className="mb-6 sm:mb-8">
           <p className="text-[21px] max-[760px]:text-[19px] font-medium leading-snug text-ink mb-3">Mechanical Engineer at Lila Sciences building autonomous labs.</p>

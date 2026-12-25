@@ -7,7 +7,7 @@ function RocketOptimization() {
     <div className="min-h-screen bg-paper text-text">
       <Header wide />
 
-      <div className="container mx-auto px-4 py-12">
+      <div className="container mx-auto px-4 max-[760px]:px-7 py-12">
         <div className="max-w-4xl mx-auto space-y-7">
           <header className="space-y-3">
             <h1 className="text-4xl font-bold text-ink">Rocket Landing Trajectory Optimization</h1>

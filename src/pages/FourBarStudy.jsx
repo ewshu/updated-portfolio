@@ -9,7 +9,7 @@ function FourBarStudy() {
     <div className="min-h-screen bg-paper transition-colors duration-300">
       <Header wide />
 
-      <div className="container mx-auto px-4 py-6 md:py-8">
+      <div className="container mx-auto px-4 max-[760px]:px-7 py-6 md:py-8">
         <div className="max-w-4xl mx-auto space-y-6 md:space-y-8">
           <Link to="/" className="text-sm md:text-base text-ink hover:text-sub">← Back to Home</Link>
           <h1 className="text-2xl md:text-4xl font-bold text-ink text-center">Four Bar Mechanism Motion Study</h1>
