@@ -19,6 +19,8 @@ import BrushlessMiniMotor from './pages/MiscellaneousProjects.jsx'
 import About from './pages/About.jsx'
 import LilaSciences from './pages/LilaSciences.jsx'
 import PortfolioPage from './pages/PortfolioPage.jsx'
+import Blog from './pages/Blog.jsx'
+import BlogPost from './pages/BlogPost.jsx'
 import './index.css'
 import { ThemeProvider } from './components/theme-provider'
 
@@ -44,6 +46,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="/miscellaneous-projects" element={<BrushlessMiniMotor />} />
             <Route path="/about" element={<About />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/lila-sciences" element={<LilaSciences />} />
           </Route>
         </Routes>
