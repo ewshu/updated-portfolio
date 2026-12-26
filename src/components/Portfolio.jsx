@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { filters, portfolio } from "../data/portfolio"
+import ButtonLink from "./ButtonLink"
 
 function RichText({ text }) {
   return text.split("**").map((part, i) =>
@@ -53,9 +54,19 @@ export function Panel({ item, onClose, hideClose = false, titleAs: Title = "h3" 
             </div>
           ))}
         </dl>
-        {(item.link || !hideClose) && (
+        {(item.cta || item.link || !hideClose) && (
           <div className="mt-3 flex flex-wrap items-center gap-4 text-[14.5px]">
-            {item.link && (
+            {item.cta && (
+              <>
+                <ButtonLink href={item.cta.href}>{item.cta.label}</ButtonLink>
+                {item.cta.secondary && (
+                  <a href={item.cta.secondary.href} className="inline-flex items-center min-h-[44px] font-medium underline underline-offset-4 hover:text-ink">
+                    {item.cta.secondary.label}
+                  </a>
+                )}
+              </>
+            )}
+            {item.link && !item.cta && (
               <a href={item.link} className="inline-flex items-center min-h-[44px] font-medium underline underline-offset-4 hover:text-ink">
                 {item.linkLabel || "Full write-up"} ↗
               </a>

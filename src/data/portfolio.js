@@ -1,5 +1,6 @@
 // category: HW = hardware, SW = software.
 // **Double asterisks** in highlight text mark the bold phrases.
+// cta: optional; a primary button (opens in a new tab) with an optional text link beside it, shown instead of the write-up link.
 // panelImages: optional; without it the panel is text only. Photos fill their cell; CAD renders and diagrams use `contain` so nothing is cropped.
 export const portfolio = [
   {
@@ -135,6 +136,29 @@ export const portfolio = [
       { label: "Alexa blinds", text: "A NEMA 17 stepper turns the blinds, an ESP8266 connects them to Alexa, and an IR sensor tracks position." },
     ],
     link: "/arduino-projects",
+  },
+  {
+    id: "mech-toolkit",
+    category: "SW",
+    title: "Mechanical Toolkit",
+    subtitle: "Software, Design Calculators",
+    image: "/logos/mech-toolkit.svg",
+    panelImages: [
+      { src: "/logos/mech-toolkit.svg", alt: "Mechanical Toolkit logo: a dimension line above a bell-shaped histogram", contain: true },
+    ],
+    meta: "Personal build, 2026",
+    summary: "Browser-based mechanical design calculators and a tolerance stack-up tool. Every result shows its equations and references, so it can be checked by hand.",
+    highlights: [
+      { label: "Calculators", text: "Bolt preload and torque, beam deflection, bearing life, ISO 286 limits and fits, springs, and thermal expansion." },
+      { label: "Tolerance stack-up", text: "**Worst case, RSS and Monte Carlo** for a 1-D stack, with CSV import and export." },
+      { label: "Built to be checked", text: "Metric or imperial units, shareable links, printable calc sheets, and nothing sent to a server." },
+      { label: "Stack", text: "React, Vite and Tailwind, with the math in plain JavaScript. Every push is tested and deployed to GitHub Pages." },
+    ],
+    cta: {
+      label: "Open the solver ↗",
+      href: "https://ewshu.github.io/mech-toolkit/",
+      secondary: { label: "Read the blog post", href: "/blog/mechanical-toolkit" },
+    },
   },
   {
     id: "four-bar",

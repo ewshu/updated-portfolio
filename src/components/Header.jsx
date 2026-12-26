@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react"
+import { useLocation } from "react-router-dom"
 import ThemeSwitch from "./ThemeSwitch"
 
-export function NavLink({ label, href }) {
+export function NavLink({ label, href, active = false }) {
   const isExternal = href.startsWith("http");
   return (
     <a
       href={href}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
-      className="px-[10px] py-1.5 rounded-md text-[15px] text-sub hover:bg-hover transition-colors"
+      aria-current={active ? "page" : undefined}
+      className={`px-[10px] py-1.5 rounded-md text-[15px] hover:bg-hover transition-colors ${active ? "bg-hover text-ink" : "text-sub"}`}
     >
       {label}
     </a>
@@ -33,6 +35,8 @@ function Clock() {
 
 // Shared by every page. `wide` matches the wider column of the project pages.
 function Header({ wide = false }) {
+  const { pathname } = useLocation()
+  const onBlog = pathname === "/blog" || pathname.startsWith("/blog/")
   return (
     <header className={`container mx-auto px-4 max-[760px]:px-7 text-text ${wide ? "" : "max-w-3xl"}`}>
       <div className={wide ? "max-w-4xl mx-auto" : ""}>
@@ -50,10 +54,11 @@ function Header({ wide = false }) {
         </div>
         <nav className="mt-4 pb-2 border-b border-line">
           {/* Pull the links left by their padding so "About" lines up with the name */}
-          <div className="flex items-center gap-1 -ml-[10px]">
+          <div className="flex items-center gap-1 -ml-[10px] max-[340px]:flex-wrap">
             <NavLink label="About" href="/about" />
             <NavLink label="Resume" href="/resume" />
             <NavLink label="Portfolio" href="/portfolio" />
+            <NavLink label="Blog" href="/blog" active={onBlog} />
             <NavLink label="Photos" href="/photos" />
           </div>
         </nav>
