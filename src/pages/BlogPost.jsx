@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
+import PrivatePost from "../components/PrivatePost"
 import { formatPostDate, posts } from "../data/posts"
 import { postBodies } from "../posts"
 
@@ -25,7 +26,7 @@ function BlogPost() {
           {post && (
             <>
               <time dateTime={post.date} className="block text-[14px] text-sub">{formatPostDate(post.date, "long")}</time>
-              <div className="post-body mt-6"><Body /></div>
+              {post.private ? <PrivatePost slug={slug} /> : <div className="post-body mt-6"><Body /></div>}
             </>
           )}
         </article>

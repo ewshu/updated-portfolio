@@ -1,5 +1,12 @@
 // Newest first. Each post's body is a component in src/posts/, matched by slug in src/posts/index.js.
+// A post with `private: true` has no component. Its body is encrypted by scripts/encrypt-post.mjs.
 export const posts = [
+  {
+    slug: "end-of-year-2026",
+    title: "End of Year Thoughts, 2026",
+    date: "2026-12-31",
+    private: true,
+  },
   {
     slug: "mechanical-toolkit",
     title: "Building the Mechanical Toolkit",
