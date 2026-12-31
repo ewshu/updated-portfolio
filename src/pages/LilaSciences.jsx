@@ -25,13 +25,12 @@ function LilaSciences() {
           <Bullets>
             <li>Split the enclosure into three zones: flexible top and bottom sections that stretch through 14+ inches of dome-lift travel, and a rigid middle band that carries sealed gloves and an antechamber.</li>
             <li>Sized the antechamber to hold all 6 targets at once without stacking, so a full change takes one intervention, about 1.5 hours for 6 targets.</li>
-            <li>Chose materials that survive chamber surfaces at about 90 °C, which ruled out standard TPU and PVC, and specified a gas-tight welded zipper seal. Nothing attaches to the vacuum sealing surfaces.</li>
             <li>Defined two inert gas modes: pump-and-backfill (preferred, fastest recovery) and purge-only as a fallback. Wrote the validation plan: leak checks, dome-lift deformation testing, and confirming recovery to base pressure.</li>
             <li>Ran requirements with the experimental team (operating conditions and acceptance criteria) and EH&S (purging, venting and solvent handling), and designed it to adapt to other vendors’ sputter tools, not just the AJA.</li>
           </Bullets>
         </Block>
         <Block label="Result" boxed>
-          <p>The 2-day vacuum recovery after every swap is gone. The chamber now recovers to the low 10⁻⁹ Torr range overnight instead of needing a multi-day re-bake. The design passed a formal preliminary design review (PDR) and is patent pending. It bridges the gap until in-situ robotic target changes are ready, and it will still cover manual maintenance that automation can’t.</p>
+          <p>The 2-day vacuum recovery after every swap is gone. The chamber now recovers to the low 10⁻⁹ Torr range overnight instead of needing a multi-day re-bake. The design is patent pending. It bridges the gap until in-situ robotic target changes are ready, and it will still cover manual maintenance that automation can’t.</p>
         </Block>
       </Project>
 
