@@ -1,130 +1,70 @@
-import { Link } from "react-router-dom"
-import { ArrowLeft } from "lucide-react"
-import Header from "../components/Header"
+import { ImageGrid, Project, WriteUp } from "../components/WriteUp"
 
-function RocketOptimization() {
-  return (
-    <div className="min-h-screen bg-paper text-text">
-      <Header wide />
+const pageLinks = [
+  { label: "Optimal trajectories", href: "#optimal-trajectories" },
+  { label: "Optimization code", href: "#code" },
+  { label: "Animated trajectory", href: "#animation" },
+]
 
-      <div className="container mx-auto px-4 max-[760px]:px-7 py-12">
-        <div className="max-w-4xl mx-auto space-y-7">
-          <header className="space-y-3">
-            <h1 className="text-4xl font-bold text-ink">Rocket Landing Trajectory Optimization</h1>
-            <p className="text-sub">Physics-based predictive models for SpaceX Starship landing</p>
-          </header>
+const pathSketch = [
+  { src: "/logos/rocketrajectory.webp", width: 1530, height: 582, alt: "Sketch of a straight path next to a winding path to the same target" },
+]
 
-          {/* Project Overview */}
-          <section className="space-y-5">
-            <div className="space-y-4 text-text">
-              <p>
-                During Starship SN15's scrubbed launch window, I developed a 2D simulation of its landing maneuver. After optimizing the flight dynamics model, I recreated the vehicle's signature "belly flop" to vertical landing sequence.
-              </p>
-              <p>
-                Compared to actual SpaceX footage, the simulation showed remarkable accuracy - despite being developed purely from first principles without reference to empirical data.
-              </p>
-            </div>
-          </section>
+const landing = [
+  { src: "/logos/starship_landing.mp4", width: 1000, height: 1000, alt: "Animation of the simulated Starship landing trajectory" },
+]
 
-          {/* Understanding Optimal Trajectories */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-bold text-ink">Understanding Optimal Trajectories</h2>
-            <div className="space-y-4 text-text">
-              <p>
-                In trajectory optimization, "optimal" refers to finding the best path to achieve a goal. Consider walking to your fridge - while countless paths exist, some are better than others.
-              </p>
-
-              <div className="rounded-lg overflow-hidden shadow-md border border-line bg-cell">
-                <img
-                  src="/logos/rocketrajectory.webp"
-                  alt="Rocket trajectory optimization diagram"
-                  className="w-full h-auto"
-                />
-              </div>
-
-              <p>
-                To determine the best path, we define a "cost function" (similar to machine learning). A simple cost function might measure path length. However, this can lead to impractical solutions - a shortest-path algorithm would ignore obstacles like a pit on the floor.
-              </p>
-              <p>
-                A more sophisticated approach uses "effort" as the cost function. In this model, each step on safe ground might cost 1 unit, while traversing dangerous areas costs significantly more (e.g., 1000 units). This better reflects real-world optimization problems, like Starship's landing trajectory, where we balance multiple factors including fuel usage, structural loads, and safety margins.
-              </p>
-              <p>
-                The final piece is adding constraints - rules defining valid solutions. These ensure our optimization stays within physical and practical limits while minimizing our chosen cost function.
-              </p>
-            </div>
-          </section>
-
-          {/* Code Section */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-bold text-ink">Trajectory Optimization Code</h2>
-            <div className="space-y-4 text-text">
-              <p>
-                While waiting for Starship SN15's launch (which was ultimately scrubbed), I developed a physics-based optimization model to simulate its distinctive landing maneuver. Here's the key code that made it work:
-              </p>
-
-              <div className="bg-pillbg rounded-lg p-6 shadow-md">
-                <pre className="text-sm text-pillfg font-mono overflow-x-auto p-4">
-                  <code>{`# Physical parameters for Starship
+const parameters = `# Physical parameters for Starship
 self.m = 100000  # kg (total mass)
 self.length = 50  # m
 self.max_thrust = 2210000  # N (single Raptor)
-self.max_gimbal = np.deg2rad(20)`}</code>
-                </pre>
-              </div>
+self.max_gimbal = np.deg2rad(20)`
 
-              <p>The optimization minimized a cost function balancing engine effort and stability:</p>
-
-              <div className="bg-pillbg rounded-lg p-6 shadow-md">
-                <pre className="text-sm text-pillfg font-mono overflow-x-auto p-4">
-                  <code>{`cost = 0
+const costFunction = `cost = 0
 for i in range(self.N - 1):
     cost += U[0, i] ** 2  # Minimize thrust
     cost += 100 * U[1, i] ** 2  # Minimize gimbal angle
-    cost += 200 * X[5, i] ** 2  # Minimize angular velocity`}</code>
-                </pre>
-              </div>
+    cost += 200 * X[5, i] ** 2  # Minimize angular velocity`
 
-              <p>
-                What proved particularly remarkable was comparing the simulation output against actual SpaceX landing footage—the trajectories aligned with surprising accuracy, despite the model being developed purely from first principles without reference to empirical flight data.
-              </p>
-            </div>
-          </section>
+function Code({ children }) {
+  return (
+    <pre className="overflow-x-auto rounded-[8px] bg-pillbg p-5 max-[760px]:p-4 font-mono text-[14px] max-[760px]:text-[13px] text-pillfg">
+      <code>{children}</code>
+    </pre>
+  )
+}
 
-          {/* Video Section */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-bold text-ink">Animated Trajectory</h2>
-            <div className="rounded-lg overflow-hidden shadow-md border border-line bg-cell">
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-auto"
-              >
-                <source src="/logos/starship_landing.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-          </section>
+function RocketOptimization() {
+  return (
+    <WriteUp
+      title="Rocket Landing Trajectory Optimization"
+      subtitle="Physics-based predictive models for SpaceX Starship landing"
+      intro={[
+        "During Starship SN15’s scrubbed launch window, I developed a 2D simulation of its landing maneuver. After optimizing the flight dynamics model, I recreated the vehicle’s signature “belly flop” to vertical landing sequence.",
+        "Compared to actual SpaceX footage, the simulation showed remarkable accuracy - despite being developed purely from first principles without reference to empirical data.",
+      ]}
+      links={pageLinks}
+    >
+      <Project id="optimal-trajectories" title="Understanding Optimal Trajectories">
+        <p>In trajectory optimization, “optimal” refers to finding the best path to achieve a goal. Consider walking to your fridge - while countless paths exist, some are better than others.</p>
+        <ImageGrid images={pathSketch} />
+        <p>To determine the best path, we define a “cost function” (similar to machine learning). A simple cost function might measure path length. However, this can lead to impractical solutions - a shortest-path algorithm would ignore obstacles like a pit on the floor.</p>
+        <p>A more sophisticated approach uses “effort” as the cost function. In this model, each step on safe ground might cost 1 unit, while traversing dangerous areas costs significantly more (e.g., 1000 units). This better reflects real-world optimization problems, like Starship’s landing trajectory, where we balance multiple factors including fuel usage, structural loads, and safety margins.</p>
+        <p>The final piece is adding constraints - rules defining valid solutions. These ensure our optimization stays within physical and practical limits while minimizing our chosen cost function.</p>
+      </Project>
 
-          {/* Bottom Navigation */}
-          <div className="pt-6 md:pt-8">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-sm md:text-base text-text hover:text-ink transition-colors underline underline-offset-4 font-medium"
-            >
-              <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
-              Back to Portfolio
-            </Link>
-          </div>
+      <Project id="code" title="Trajectory Optimization Code">
+        <p>While waiting for Starship SN15’s launch (which was ultimately scrubbed), I developed a physics-based optimization model to simulate its distinctive landing maneuver. Here’s the key code that made it work:</p>
+        <Code>{parameters}</Code>
+        <p>The optimization minimized a cost function balancing engine effort and stability:</p>
+        <Code>{costFunction}</Code>
+        <p>What proved particularly remarkable was comparing the simulation output against actual SpaceX landing footage—the trajectories aligned with surprising accuracy, despite the model being developed purely from first principles without reference to empirical flight data.</p>
+      </Project>
 
-          {/* Copyright Footer */}
-          <div className="text-center text-sm text-sub mt-8 md:mt-12">
-            © 2026 Eshwar Pamula
-          </div>
-        </div>
-      </div>
-    </div>
+      <Project id="animation" title="Animated Trajectory">
+        <ImageGrid images={landing} />
+      </Project>
+    </WriteUp>
   )
 }
 

@@ -1,47 +1,7 @@
-import { Link } from "react-router-dom"
-import { ArrowLeft } from "lucide-react"
-import Header from "../components/Header"
+import { WriteUp } from "../components/WriteUp"
 
 function RobotArm() {
-  return (
-    <div className="min-h-screen bg-paper text-text">
-      <Header wide />
-
-      <div className="container mx-auto px-4 max-[760px]:px-7 py-6 md:py-8">
-        <div className="max-w-4xl mx-auto space-y-4 md:space-y-5">
-          <header className="space-y-2 md:space-y-3">
-            <h1 className="text-2xl md:text-4xl font-bold text-ink">Robotic Arm</h1>
-            <p className="text-sm md:text-base text-sub">6-DOF Robotic Arm | 2025</p>
-          </header>
-
-          {/* Work in Progress Section */}
-          <section className="space-y-4 md:space-y-6">
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
-              <p>
-                Work in Progress
-              </p>
-            </div>
-          </section>
-
-          {/* Bottom Navigation */}
-          <div className="pt-6 md:pt-8">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-sm md:text-base text-text hover:text-ink transition-colors underline underline-offset-4 font-medium"
-            >
-              <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
-              Back to Portfolio
-            </Link>
-          </div>
-
-          {/* Copyright Footer */}
-          <div className="text-center text-sm text-sub mt-8 md:mt-12">
-            © 2026 Eshwar Pamula
-          </div>
-        </div>
-      </div>
-    </div>
-  )
+  return <WriteUp title="Robotic Arm" subtitle="6-DOF Robotic Arm | 2025" intro="Work in Progress" />
 }
 
-export default RobotArm 
+export default RobotArm

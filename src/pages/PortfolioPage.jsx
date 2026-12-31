@@ -23,7 +23,7 @@ function PortfolioPage() {
           <FilterPills category={category} onChange={setCategory} />
         </div>
         <div className="border-t border-dotted border-rule mb-3"></div>
-        <p className="text-[15px] text-text mb-5">To download a PDF of my portfolio, <a href="/logos/portfolio.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">click here</a>.</p>
+        <p className="text-[15px] text-text mb-5">To open a PDF version of my portfolio, <a href="/logos/portfolio.pdf" target="_blank" rel="noopener noreferrer" className="text-link underline hover:text-sub">click here</a>.</p>
 
         <div className="grid grid-cols-1 gap-5">
           {visible.map((item) => (

@@ -1,177 +1,70 @@
-import { Link } from "react-router-dom"
-import { Github, Linkedin, Twitter, ArrowUpRight, Instagram, ArrowLeft } from "lucide-react"
-import Header from "../components/Header"
+import { Block, Bullets, ImageGrid, Project, WriteUp } from "../components/WriteUp"
+
+const pageLinks = [
+  { label: "RFID door lock", href: "#door-lock" },
+  { label: "Smart blinds", href: "#blinds" },
+]
+
+const doorLock = [
+  { src: "/logos/dlock.png", width: 4656, height: 3492, alt: "Arduino Nano wired up on a perfboard with its LEDs lit" },
+  { src: "/logos/dlock.mp4", width: 1080, height: 1920, alt: "Video of the RFID door lock in use", tall: true },
+  { src: "/logos/arduino-lock.gif", width: 600, height: 663, alt: "Animation of the lock gears turning during manual locking" },
+]
+
+const blindsVideo = [
+  { src: "/logos/blinds.mp4", width: 1920, height: 1080, alt: "Video of the voice-controlled blinds opening and closing" },
+]
+
+const blindsParts = [
+  { src: "/logos/1blinds.png", width: 534, height: 467, alt: "CAD render of the electronics enclosure" },
+  { src: "/logos/2blinds.png", width: 466, height: 535, alt: "CAD render of the motor mounting plate" },
+  { src: "/logos/3blinds.png", width: 314, height: 550, alt: "CAD render of the tube that turns the blinds", contain: true },
+  { src: "/logos/blinds4.jpg", width: 555, height: 338, alt: "Arduino Uno, breadboard and stepper motor wired together" },
+]
 
 function ArduinoProjects() {
   return (
-    <div className="min-h-screen bg-paper text-text">
-      <Header wide />
+    <WriteUp
+      title="Arduino Projects"
+      subtitle="Smart home automation and security solutions built with Arduino"
+      links={pageLinks}
+    >
+      <Project id="door-lock" title="RFID Door Locking System">
+        <Block label="What I did">
+          <p>Developed an automatic RFID door locking system for my room during Summer 2024, integrating both hardware and software components into one solution. The design replaces only the interior half of a standard Schlage deadbolt assembly, making use of the original mounting screws for a clean installation.</p>
+          <p>The system features RFID access, allowing new authentication cards to be easily added or removed from the Arduino’s EEPROM using a designated master card.</p>
+        </Block>
+        <Block label="Key components">
+          <Bullets>
+            <li>Arduino Nano microcontroller</li>
+            <li>MFRC522 RFID reader module</li>
+            <li>Continuous rotation servo motor</li>
+            <li>Custom 3D-printed mounting bracket</li>
+            <li>Power management circuit with sleep mode for extended battery life</li>
+          </Bullets>
+        </Block>
+        <ImageGrid images={doorLock} />
+      </Project>
 
-      <div className="container mx-auto px-4 max-[760px]:px-7 py-8 md:py-12">
-        <div className="max-w-4xl mx-auto space-y-5 md:space-y-7">
-          <header className="space-y-2 md:space-y-3">
-            <h1 className="text-2xl md:text-4xl font-bold text-ink">Arduino Projects</h1>
-            <p className="text-sm md:text-base text-sub">Smart home automation and security solutions built with Arduino</p>
-          </header>
-
-          {/* RFID Door Lock Section */}
-          <section className="space-y-6 md:space-y-8">
-            <h2 className="text-xl md:text-2xl font-bold text-ink">RFID Door Locking System</h2>
-
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
-              <p>
-                Developed an automatic RFID door locking system for my room during Summer 2024, integrating both
-                hardware and software components into one solution. The design
-                replaces only the interior half of a standard Schlage deadbolt assembly, making use of
-                the original mounting screws for a clean installation.
-              </p>
-              <p>
-                The system features RFID access, allowing new authentication cards
-                to be easily added or removed from the Arduino's EEPROM using a designated master card.
-              </p>
-              <p>
-                Key components include:
-              </p>
-              <ul className="list-disc list-inside space-y-1 ml-2 md:ml-4 text-text">
-                <li>Arduino Nano microcontroller</li>
-                <li>MFRC522 RFID reader module</li>
-                <li>Continuous rotation servo motor</li>
-                <li>Custom 3D-printed mounting bracket</li>
-                <li>Power management circuit with sleep mode for extended battery life</li>
-              </ul>
-            </div>
-
-            {/* Images and Video Side by Side */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              {/* Left column - Two stacked images */}
-              <div className="space-y-4 md:space-y-6">
-                <div className="rounded-lg overflow-hidden shadow-md">
-                  <img
-                    src="/logos/dlock.png"
-                    alt="RFID Door Lock"
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-                <div className="rounded-lg overflow-hidden shadow-md">
-                  <img
-                    src="/logos/arduino-lock.gif"
-                    alt="RFID Door Lock Installation"
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-              </div>
-
-              {/* Right column - Vertical Video */}
-              <div className="rounded-lg overflow-hidden h-full flex items-center">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-auto"
-                >
-                  <source src="/logos/dlock.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-            </div>
-          </section>
-
-          {/* Automatic Blind Control Section */}
-          <section className="space-y-6 md:space-y-8">
-            <h2 className="text-xl md:text-2xl font-bold text-ink">Voice-Controlled Smart Blinds</h2>
-
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
-              <p>
-                For my ME 2900 (Introduction to Mechanical Design) project, I designed and built a voice-controlled blind opener that
-                integrates with Amazon Alexa. This system allows for hands-free operation of window blinds
-                through simple voice commands or scheduled routines. Shoutout to  <a href="https://www.linkedin.com/in/shahil-merchant/" target="_blank" rel="noopener noreferrer" className="font-extrabold hover:text-ink transition-colors hover:underline">Shahil Merchant</a> (ECE) for his help with the code.
-              </p>
-              <p>
-                The design utilizes a NEMA 17 stepper motor for precise control over the blind position,
-                enabling partial openings and custom height settings. An IR sensor provides position feedback
-                to maintain calibration and prevent overruns.
-              </p>
-              <p>
-                Technical components include:
-              </p>
-              <ul className="list-disc list-inside space-y-1 ml-2 md:ml-4 text-text">
-                <li>NEMA 17 Stepper Motor for precise rotational control</li>
-                <li>Arduino Uno as the main controller</li>
-                <li>Adafruit Motor Shield for stepper motor driving</li>
-                <li>ESP8266 WiFi module for cloud connectivity</li>
-                <li>IR sensor for position detection and calibration</li>
-                <li>Custom mounting brackets and pulley system</li>
-              </ul>
-            </div>
-
-            {/* Video First */}
-            <div className="rounded-lg overflow-hidden shadow-md">
-              <video
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-auto object-cover aspect-video"
-              >
-                <source src="/logos/blinds.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </div>
-
-            {/* Grid of 4 Smaller Images - Centered */}
-            <div className="max-w-2xl mx-auto mb-4 md:mb-6">
-              <div className="grid grid-cols-2 gap-3 md:gap-4">
-                <div className="rounded-lg overflow-hidden shadow-md border border-line">
-                  <img
-                    src="/logos/1blinds.png"
-                    alt="Smart Blinds Component Assembly"
-                    className="bg-well w-full h-auto object-cover aspect-square"
-                  />
-                </div>
-                <div className="rounded-lg overflow-hidden shadow-md border border-line">
-                  <img
-                    src="/logos/2blinds.png"
-                    alt="Smart Blinds Motor Mount"
-                    className="bg-well w-full h-auto object-cover aspect-square"
-                  />
-                </div>
-                <div className="rounded-lg shadow-md border border-line flex items-center justify-center overflow-hidden aspect-square">
-                  <img
-                    src="/logos/3blinds.png"
-                    alt="Smart Blinds Circuit Assembly"
-                    className="bg-well w-3/4 h-3/4 object-contain"
-                  />
-                </div>
-                <div className="rounded-lg overflow-hidden">
-                  <img
-                    src="/logos/blinds4.jpg"
-                    alt="Smart Blinds Installation"
-                    className="w-full h-auto object-cover aspect-square"
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Bottom Navigation */}
-          <div className="pt-6 md:pt-8">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-sm md:text-base text-text hover:text-ink transition-colors underline underline-offset-4 font-medium"
-            >
-              <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
-              Back to Portfolio
-            </Link>
-          </div>
-
-          {/* Copyright Footer */}
-          <div className="text-center text-sm text-sub mt-8 md:mt-12">
-            © 2026 Eshwar Pamula
-          </div>
-        </div>
-      </div>
-    </div>
+      <Project id="blinds" title="Voice-Controlled Smart Blinds">
+        <Block label="What I did">
+          <p>For my ME 2900 (Introduction to Mechanical Design) project, I designed and built a voice-controlled blind opener that integrates with Amazon Alexa. This system allows for hands-free operation of window blinds through simple voice commands or scheduled routines. Shoutout to <a href="https://www.linkedin.com/in/shahil-merchant/" target="_blank" rel="noopener noreferrer" className="text-link underline decoration-dotted underline-offset-4 hover:text-sub">Shahil Merchant</a> (ECE) for his help with the code.</p>
+          <p>The design utilizes a NEMA 17 stepper motor for precise control over the blind position, enabling partial openings and custom height settings. An IR sensor provides position feedback to maintain calibration and prevent overruns.</p>
+        </Block>
+        <Block label="Technical components">
+          <Bullets>
+            <li>NEMA 17 Stepper Motor for precise rotational control</li>
+            <li>Arduino Uno as the main controller</li>
+            <li>Adafruit Motor Shield for stepper motor driving</li>
+            <li>ESP8266 WiFi module for cloud connectivity</li>
+            <li>IR sensor for position detection and calibration</li>
+            <li>Custom mounting brackets and pulley system</li>
+          </Bullets>
+        </Block>
+        <ImageGrid images={blindsVideo} />
+        <ImageGrid images={blindsParts} square />
+      </Project>
+    </WriteUp>
   )
 }
 

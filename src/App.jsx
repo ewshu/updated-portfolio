@@ -24,8 +24,8 @@ const education = [
 ]
 
 const otherExperience = [
-  { title: "Welsh House Capital", subtitle: "Private Equity Analyst", logo: "/logos/welshhouse.png", link: "https://welshhouse.co", year: "2023-25", bg: "#ffffff", desc: "Only intern on a $25M search fund" },
-  { title: "Our Future", subtitle: "Content Strategy (acq. Morning Brew)", logo: "/logos/morningbrew.png", link: "https://www.morningbrew.com/", year: "2022-23", bg: "#82A6C6", desc: "Generated 50M+ views for My First Million podcast." },
+  { title: "Welsh House Capital", subtitle: "Private Equity Analyst", logo: "/logos/welshhouse.png", link: "https://www.linkedin.com/company/welsh-house/home/", year: "2023-25", bg: "#ffffff", desc: "Only intern on a $25M search fund" },
+  { title: "Our Future", subtitle: "Content Strategy (acq. Morning Brew)", logo: "/logos/morningbrew.png", link: "https://www.linkedin.com/company/ourfuturehq/home/", year: "2022-23", bg: "#82A6C6", desc: "Generated 50M+ views for My First Million podcast." },
   { title: "Ohio State University", subtitle: "UTA for Statics & Mechanics of Materials", logo: "/logos/osulogo.png", link: "https://mae.osu.edu/", year: "2023-25", bg: "#f0f0f0", desc: "Taught core engineering principles to over 500 students across four semesters." },
 ];
 
@@ -37,9 +37,8 @@ function App() {
       <main className="container mx-auto max-w-3xl px-4 max-[760px]:px-7 pt-6 sm:pt-8 pb-4 md:pb-6">
         {/* About/Intro */}
         <section id="about" className="mb-6 sm:mb-8">
-          <p className="text-[21px] max-[760px]:text-[19px] font-medium leading-snug text-ink mb-3">Mechanical Engineer at Lila Sciences building autonomous labs.</p>
-          <p className="mb-2 text-xs sm:text-sm md:text-base">You can find me on <a href="https://www.linkedin.com/in/eshwarpamula/" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">LinkedIn</a> or reach out at <a href="mailto:eshwar.pamula@gmail.com" className="underline hover:text-ink">eshwar.pamula@gmail.com</a>.</p>
-          <p className="mb-2 text-xs sm:text-sm md:text-base">To download a PDF of my portfolio, <a href="/logos/portfolio.pdf" target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">click here</a>.</p>
+          <p className="mb-2 text-[18px] leading-snug font-semibold text-ink">Hardware Engineer at Lila Sciences building Autonomous Labs.</p>
+          <p className="mb-2 text-[18px] leading-snug">You can find me on <a href="https://www.linkedin.com/in/eshwarpamula/" target="_blank" rel="noopener noreferrer" className="text-link underline hover:text-sub">LinkedIn</a> or reach out at <a href="mailto:eshwar.pamula@gmail.com" className="text-link underline hover:text-sub">eshwar.pamula@gmail.com</a>.</p>
         </section>
 
         <Portfolio />

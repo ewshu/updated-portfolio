@@ -33,7 +33,7 @@ export const portfolio = [
     summary: "Helped build the second generation of electric motors for boating, and ran dyno tests on the first.",
     note: "Some work isn’t shown because of NDA restrictions.",
     highlights: [
-      { label: "Stator shrink-fit jig", text: "A rack-and-pinion arbor press on linear rails for a 190 °C housing, inside a 30–60 s window. **35% less time per stator, down from 60 s, under $500.**" },
+      { label: "Stator shrink-fit jig", text: "A rack-and-pinion arbor press on linear rails for a 190 °C housing. **60 s to 33 s per stator, about 45% faster, under $500.**" },
       { label: "Motor build", text: "Segmented stator windings, assembly and potting, plus rotor magnets and carbon fiber wrap." },
       { label: "Test and production", text: "Ran dyno tests, built Gen 2 battery pack test fixtures, and made parts for the outboard line for Highfield and Scout boats." },
     ],
@@ -65,8 +65,8 @@ export const portfolio = [
     subtitle: "Electro-Mechanical Locks R&D",
     image: "/logos/interconnect-design.png",
     panelImages: [
-      { src: "/logos/allegionlock.jpg", alt: "Lock prototype on a door stand, thumbturn in the locked position" },
-      { src: "/logos/allegionunlock.jpg", alt: "Lock prototype on a door stand, thumbturn in the unlocked position" },
+      { src: "/logos/allegionlock.jpg", alt: "Lock prototype on a door stand, thumbturn in the unlocked position" },
+      { src: "/logos/allegionunlock.jpg", alt: "Lock prototype on a door stand, thumbturn in the locked position" },
       { src: "/logos/allegion-assembly.png", alt: "Labeled exploded view of the interconnect lock assembly", contain: true },
     ],
     meta: "Electro-Mechanical Engineering Intern (R&D), 2024",
