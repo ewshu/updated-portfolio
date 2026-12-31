@@ -10,7 +10,7 @@ export function NavLink({ label, href, active = false }) {
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
       aria-current={active ? "page" : undefined}
-      className={`px-[10px] py-1.5 rounded-md text-[15px] hover:bg-hover transition-colors ${active ? "bg-hover text-ink" : "text-sub"}`}
+      className={`px-[10px] max-[380px]:px-[7px] py-1.5 rounded-md text-[15px] hover:bg-hover transition-colors ${active ? "bg-hover text-ink" : "text-sub"}`}
     >
       {label}
     </a>
@@ -33,36 +33,34 @@ function Clock() {
   )
 }
 
-// Shared by every page. `wide` matches the wider column of the project pages.
-function Header({ wide = false }) {
+// Shared by every page
+function Header() {
   const { pathname } = useLocation()
   const onBlog = pathname === "/blog" || pathname.startsWith("/blog/")
   return (
-    <header className={`container mx-auto px-4 max-[760px]:px-7 text-text ${wide ? "" : "max-w-3xl"}`}>
-      <div className={wide ? "max-w-4xl mx-auto" : ""}>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 pt-6 sm:pt-8 text-[15px] max-[760px]:text-[14px] text-sub">
-          <a
-            href="/"
-            className="justify-self-start text-[30px] max-[760px]:text-[26px] leading-tight text-ink hover:opacity-80 transition-opacity"
-            style={{ fontFamily: "'Instrument Serif', 'Times New Roman', serif", fontWeight: 400 }}
-          >
-            Eshwar Pamula
-          </a>
-          <div className="justify-self-end flex"><ThemeSwitch /></div>
-          <span>Boston, MA</span>
-          <Clock />
-        </div>
-        <nav className="mt-4 pb-2 border-b border-line">
-          {/* Pull the links left by their padding so "About" lines up with the name */}
-          <div className="flex items-center gap-1 -ml-[10px] max-[340px]:flex-wrap">
-            <NavLink label="About" href="/about" />
-            <NavLink label="Resume" href="/resume" />
-            <NavLink label="Portfolio" href="/portfolio" />
-            <NavLink label="Blog" href="/blog" active={onBlog} />
-            <NavLink label="Photos" href="/photos" />
-          </div>
-        </nav>
+    <header className="container mx-auto max-w-3xl px-4 max-[760px]:px-7 text-text">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 pt-6 sm:pt-8 text-[15px] max-[760px]:text-[14px] text-sub">
+        <a
+          href="/"
+          className="justify-self-start text-[30px] max-[760px]:text-[26px] leading-tight text-ink hover:opacity-80 transition-opacity"
+          style={{ fontFamily: "'Instrument Serif', 'Times New Roman', serif", fontWeight: 400 }}
+        >
+          Eshwar Pamula
+        </a>
+        <div className="justify-self-end flex"><ThemeSwitch /></div>
+        <span>Boston, MA</span>
+        <Clock />
       </div>
+      <nav className="mt-4 pb-2 border-b border-line">
+        {/* Pull the links left by their padding so "About" lines up with the name */}
+        <div className="flex items-center gap-1 -ml-[10px] max-[380px]:-ml-[7px] max-[340px]:flex-wrap">
+          <NavLink label="About" href="/about" />
+          <NavLink label="Resume" href="/resume" />
+          <NavLink label="Portfolio" href="/portfolio" />
+          <NavLink label="Blog" href="/blog" active={onBlog} />
+          <NavLink label="Photos" href="/photos" />
+        </div>
+      </nav>
     </header>
   )
 }

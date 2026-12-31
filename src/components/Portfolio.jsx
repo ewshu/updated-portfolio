@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { Download } from "lucide-react"
 import { filters, portfolio } from "../data/portfolio"
 import ButtonLink from "./ButtonLink"
 
@@ -143,9 +144,12 @@ function Portfolio() {
 
   return (
     <section id="projects" ref={sectionRef} className="mb-6 sm:mb-8 scroll-mt-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+      <div className="flex flex-wrap items-center gap-x-4 max-[760px]:gap-x-2 gap-y-2 mb-2">
         <h2 className="section-heading">Engineering Portfolio</h2>
         <FilterPills category={category} onChange={setCategory} />
+        <a href="/logos/portfolio.pdf" download="Eshwar-Pamula-Portfolio.pdf" aria-label="Download my portfolio as a PDF" className="ml-auto inline-flex items-center whitespace-nowrap px-2 py-1 rounded-lg text-xs font-normal bg-panel text-text hover:bg-hover transition-colors border border-line">
+          <Download className="w-3 h-3 mr-1" /> <span className="max-[760px]:hidden">Download&nbsp;</span>PDF
+        </a>
       </div>
       <div className="border-t border-dotted border-rule mb-3 sm:mb-4"></div>
       <div className="grid grid-cols-3 max-[760px]:grid-cols-2 gap-6 max-[760px]:gap-x-[10px] max-[760px]:gap-y-[6px]" style={{ gridAutoFlow: "row dense" }}>

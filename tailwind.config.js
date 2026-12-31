@@ -19,6 +19,7 @@ export default {
           // Theme colors: values for cream and night live in src/index.css
           paper: 'var(--paper)',
           ink: 'var(--ink)',
+          link: 'var(--link)',
           text: 'var(--text)',
           sub: 'var(--sub)',
           body2: 'var(--body2)',

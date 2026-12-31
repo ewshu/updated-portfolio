@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Instrument+Serif&family=Josefin+Sans:wght@700&family=Poppins:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&family=Josefin+Sans:wght@700&family=Poppins:wght@500;700&display=swap');
+/* Satoshi, every weight, normal and italic */
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap');
 
 @font-face {
   font-family: 'Akkurat';
@@ -11,6 +13,7 @@
   color-scheme: light;
   --paper: #F4F2EC;
   --ink: #111111;
+  --link: #000000; /* links inside text, darker than the text around them */
   --text: #333333;
   --sub: #5F646D;
   --body2: #4E5562;
@@ -32,6 +35,7 @@ html[data-theme="night"] {
   color-scheme: dark;
   --paper: #141311;
   --ink: #F3EFE7;
+  --link: #FFFFFF;
   --text: #DAD5CB;
   --sub: #A29D93;
   --body2: #BDB8AE;
@@ -54,7 +58,7 @@ html {
 }
 
 body {
-  font-family: 'EB Garamond', Georgia, serif;
+  font-family: "Satoshi", Arial, sans-serif;
   font-size: 16px;
   background-color: var(--paper);
   color: var(--text);
@@ -161,10 +165,10 @@ h3, h4 {
 
 /* Blog post text. Posts are plain p, h2 and ul elements, so all their styling is here. */
 .post-body {
-  max-width: 34em;
-  font-size: 20px;
-  line-height: 1.75;
-  color: var(--ink);
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text);
 }
 
 .post-body > * + * {
@@ -172,6 +176,7 @@ h3, h4 {
 }
 
 .post-body > h2 {
+  color: var(--ink);
   margin-top: 32px;
   margin-bottom: 0;
   font-family: 'Instrument Serif', 'Times New Roman', serif;
@@ -194,13 +199,13 @@ h3, h4 {
 }
 
 .post-body :is(p, li) a {
-  color: var(--sub);
+  color: var(--link);
   text-decoration: underline dotted;
   text-underline-offset: 4px;
 }
 
 .post-body :is(p, li) a:hover {
-  color: var(--ink);
+  color: var(--sub);
 }
 
 .post-body > .post-buttons {
@@ -208,13 +213,6 @@ h3, h4 {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 32px;
-}
-
-@media (max-width: 760px) {
-  .post-body {
-    font-size: 18px;
-    line-height: 1.7;
-  }
 }
 
 /* Cream / night switch in the header */

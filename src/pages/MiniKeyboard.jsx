@@ -1,126 +1,53 @@
-import { Link } from "react-router-dom"
-import { ArrowLeft } from "lucide-react"
-import Header from "../components/Header"
+import { Block, ImageGrid, Project, WriteUp } from "../components/WriteUp"
+
+const pageLinks = [
+  { label: "Ideation", href: "#ideation" },
+  { label: "Components", href: "#components" },
+  { label: "Fabrication process", href: "#fabrication" },
+  { label: "Final product", href: "#final-product" },
+]
+
+const demo = [
+  { src: "/logos/keyboard.gif", width: 480, height: 270, alt: "Mini keyboard being used with a computer" },
+]
+
+const photos = [
+  { src: "/logos/keyboard1.jpg", width: 2500, height: 2500, alt: "Finished mini keyboard with blue keycaps next to a laptop" },
+  { src: "/logos/keyboard3.jpeg", width: 750, height: 1124, alt: "Mini keyboard on a white desk beside a laptop" },
+]
 
 function MiniKeyboard() {
   return (
-    <div className="min-h-screen bg-paper text-text">
-      <Header wide />
+    <WriteUp
+      title="5-Key Mini Keyboard"
+      subtitle="Custom Keyboard Design and Fabrication | Personal Project"
+      intro="I took up this personal project in my garage from ideation to production after coming across a similar concept on Amazon. The idea was to make a mini keyboard with 5 of my most frequently used keys: Space, Enter, Escape, Shift, and Delete."
+      links={pageLinks}
+    >
+      <Project id="ideation" title="Ideation">
+        <p>I wanted to have one long row with 5 keys, so the case design would be a stacked acrylic concept that would house the PCB and Arduino that would connect to the standard MX Cherry-style keyboard switches.</p>
+      </Project>
 
-      <div className="container mx-auto px-4 max-[760px]:px-7 py-8 md:py-12">
-        <div className="max-w-4xl mx-auto space-y-5 md:space-y-7">
-          <header className="space-y-2 md:space-y-3">
-            <h1 className="text-2xl md:text-4xl font-bold text-ink">5-Key Mini Keyboard</h1>
-            <p className="text-sm md:text-base text-sub">Custom Keyboard Design and Fabrication | Personal Project</p>
-          </header>
+      <Project id="components" title="Components">
+        <p>The keyboard uses an Arduino Pro Micro (ATmega32U4) microcontroller which natively supports USB HID functionality, making it ideal for keyboard applications. For the switches, I selected Gateron Brown tactile mechanical switches with a 45g actuation force, providing a satisfying typing experience without being too loud.</p>
+        <p>The keycaps are custom PBT double-shot with side-printed legends for durability and a premium feel. The case consists of a 5-layer stacked acrylic design (3mm thickness per layer) which provides structural integrity while showcasing the internal components.</p>
+        <p>To connect everything, I designed a custom single-layer PCB with through-hole components, and added a USB-C port with ESD protection circuit for modern connectivity. The firmware is a modified version of QMK, allowing for custom key mapping and macros.</p>
+      </Project>
 
-          {/* Project Overview */}
-          <section className="space-y-4 md:space-y-5">
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
-              <p>
-                I took up this personal project in my garage from ideation to production after coming across a similar concept on Amazon.
-                The idea was to make a mini keyboard with 5 of my most frequently used keys: Space, Enter, Escape, Shift, and Delete.
-              </p>
+      <Project id="fabrication" title="Fabrication Process">
+        <p>I began by designing the PCB layout using KiCad, carefully optimizing the trace routing for this compact form factor. The case was designed in Fusion 360 with precise measurements to ensure the switches would mount properly and align with the PCB.</p>
+        <p>I laser-cut the acrylic layers with 0.1mm tolerance for perfect alignment between layers. All components were hand-soldered, including diodes and controller pins, which required steady hands and careful attention to detail. The programming of the Arduino involved creating custom firmware with key macros and layer functionality.</p>
+        <p>Final assembly used brass standoffs and screws to hold the acrylic layers together, providing a durable yet visually appealing finished product.</p>
+      </Project>
 
-              <h3 className="text-lg md:text-xl font-semibold text-ink mt-4 md:mt-6">Ideation</h3>
-              <p>
-                I wanted to have one long row with 5 keys, so the case design would be a stacked acrylic concept that would house the PCB
-                and Arduino that would connect to the standard MX Cherry-style keyboard switches.
-              </p>
-            </div>
-          </section>
-
-          {/* Technical Details */}
-          <section className="space-y-4 md:space-y-6">
-            <div className="space-y-3 md:space-y-4 text-sm md:text-base text-text">
-              <h3 className="text-lg md:text-xl font-semibold text-ink">Components</h3>
-              <p>
-                The keyboard uses an Arduino Pro Micro (ATmega32U4) microcontroller which natively supports USB HID functionality,
-                making it ideal for keyboard applications. For the switches, I selected Gateron Brown tactile mechanical switches with
-                a 45g actuation force, providing a satisfying typing experience without being too loud.
-              </p>
-              <p>
-                The keycaps are custom PBT double-shot with side-printed legends for durability and a premium feel. The case consists
-                of a 5-layer stacked acrylic design (3mm thickness per layer) which provides structural integrity while showcasing
-                the internal components.
-              </p>
-              <p>
-                To connect everything, I designed a custom single-layer PCB with through-hole components, and added a USB-C port with
-                ESD protection circuit for modern connectivity. The firmware is a modified version of QMK, allowing for custom key
-                mapping and macros.
-              </p>
-
-              <h3 className="text-lg md:text-xl font-semibold text-ink mt-4">Fabrication Process</h3>
-              <p>
-                I began by designing the PCB layout using KiCad, carefully optimizing the trace routing for this compact form factor.
-                The case was designed in Fusion 360 with precise measurements to ensure the switches would mount properly and align
-                with the PCB.
-              </p>
-              <p>
-                I laser-cut the acrylic layers with 0.1mm tolerance for perfect alignment between layers. All components were
-                hand-soldered, including diodes and controller pins, which required steady hands and careful attention to detail.
-                The programming of the Arduino involved creating custom firmware with key macros and layer functionality.
-              </p>
-              <p>
-                Final assembly used brass standoffs and screws to hold the acrylic layers together, providing a durable yet
-                visually appealing finished product. The result is a compact, portable solution for my most frequently used keys,
-                which can be reprogrammed for different applications like video editing, gaming, or general productivity.
-              </p>
-            </div>
-          </section>
-
-          {/* Gallery Section - Vertically stacked and centered */}
-          <section className="space-y-4 md:space-y-6">
-            <h2 className="text-xl md:text-2xl font-bold text-ink">Final Product</h2>
-
-            <div className="max-w-3xl mx-auto space-y-4 md:space-y-6">
-              {/* GIF */}
-              <div className="rounded-lg overflow-hidden shadow-md">
-                <img
-                  src="/logos/keyboard.gif"
-                  alt="Mini Keyboard Demo"
-                  className="w-full h-64 md:h-96 mx-auto"
-                />
-              </div>
-
-              {/* First image */}
-              <div className="rounded-lg overflow-hidden shadow-md">
-                <img
-                  src="/logos/keyboard1.jpg"
-                  alt="Mini Keyboard Top View"
-                  className="w-full h-64 md:h-96 mx-auto object-cover"
-                />
-              </div>
-
-              {/* Second image */}
-              <div className="rounded-lg overflow-hidden shadow-md">
-                <img
-                  src="/logos/keyboard3.jpeg"
-                  alt="Mini Keyboard Side View"
-                  className="w-full h-64 md:h-96 mx-auto object-cover"
-                />
-              </div>
-            </div>
-          </section>
-
-          {/* Bottom Navigation */}
-          <div className="pt-6 md:pt-8">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2 text-sm md:text-base text-text hover:text-ink transition-colors underline underline-offset-4 font-medium"
-            >
-              <ArrowLeft className="h-3 w-3 md:h-4 md:w-4" />
-              Back to Portfolio
-            </Link>
-          </div>
-
-          {/* Copyright Footer */}
-          <div className="text-center text-sm text-sub mt-8 md:mt-12">
-            © 2026 Eshwar Pamula
-          </div>
-        </div>
-      </div>
-    </div>
+      <Project id="final-product" title="Final Product">
+        <Block label="Result" boxed>
+          <p>The result is a compact, portable solution for my most frequently used keys, which can be reprogrammed for different applications like video editing, gaming, or general productivity.</p>
+        </Block>
+        <ImageGrid images={demo} />
+        <ImageGrid images={photos} />
+      </Project>
+    </WriteUp>
   )
 }
 
